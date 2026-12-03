@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ppc_email_label">Correo electrónico</string>
+    <string name="ppc_email_error">Introduzca un correo electrónico válido</string>
+    <string name="ppc_cardholder_name_label">Nombre del titular</string>
+    <string name="ppc_card_details_label">Detalles de la tarjeta</string>
+    <string name="ppc_pay_button">Pagar %1$s</string>
+    <string name="ppc_save_card_button">Guardar tarjeta</string>
+    <string name="ppc_save_my_info">Guardar mi información para agilizar el pago</string>
+    <string name="ppc_processing_button">Procesando…</string>
+    <string name="ppc_card_expires">caduca el %1$s/%2$s</string>
+    <string name="ppc_remove">Eliminar</string>
+    <string name="ppc_footer_privacy_policy">Política de Privacidad</string>
+    <string name="ppc_error_authentication_failed">Su banco no ha podido verificar esta tarjeta. Inténtelo de nuevo o utilice otra tarjeta.</string>
+    <string name="ppc_error_threeds">La verificación bancaria no está disponible temporalmente. Inténtelo de nuevo o utilice otro método de pago.</string>
+    <string name="ppc_error_payment_unavailable">Los detalles del pago no están disponibles temporalmente. Inténtelo de nuevo en unos momentos.</string>
+    <string name="ppc_error_not_completed">Su pago no se ha completado. Inténtelo de nuevo.</string>
+    <string name="ppc_error_blik_declined">Se ha denegado la autorización de BLIK. Inténtelo de nuevo.</string>
+    <string name="ppc_error_blik_timeout">Ha caducado el tiempo de la autorización de BLIK. Solicite un nuevo código e inténtelo de nuevo.</string>
+    <string name="ppc_book_button">Reservar</string>
+    <string name="ppc_donate_button">Donar</string>
+    <string name="ppc_subscribe_button">Suscribirse</string>
+    <string name="ppc_card_number_invalid">El número de tarjeta no es válido</string>
+    <string name="ppc_card_expiry_invalid">Fecha no válida</string>
+    <string name="ppc_card_cvc_invalid">CVV no válido</string>
+
+    <!-- Billing address -->
+    <string name="ppc_billing_header">Dirección de facturación</string>
+    <string name="ppc_billing_country">País</string>
+    <string name="ppc_billing_line1">Línea de dirección 1</string>
+    <string name="ppc_billing_line2">Línea de dirección 2 (opcional)</string>
+    <string name="ppc_billing_city">Ciudad</string>
+    <string name="ppc_billing_postal_code">Código postal</string>
+    <string name="ppc_billing_field_required">Obligatorio</string>
+    <string name="ppc_billing_incomplete">Completa la dirección de facturación</string>
+</resources>

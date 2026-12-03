@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ppc_email_label">E-mail</string>
+    <string name="ppc_email_error">Voer een geldig e-mailadres in.</string>
+    <string name="ppc_cardholder_name_label">Kaarthouder naam</string>
+    <string name="ppc_card_details_label">Kaartgegevens</string>
+    <string name="ppc_pay_button">Betaal %1$s</string>
+    <string name="ppc_save_card_button">Kaart opslaan</string>
+    <string name="ppc_save_my_info">Sla mijn informatie op voor een snellere afrekenervaring.</string>
+    <string name="ppc_processing_button">Verwerken…</string>
+    <string name="ppc_card_expires">verloopt op %1$s/%2$s</string>
+    <string name="ppc_remove">Verwijderen</string>
+    <string name="ppc_footer_privacy_policy">Privacybeleid</string>
+    <string name="ppc_error_not_completed">Uw betaling is niet voltooid. Probeer het alstublieft opnieuw.</string>
+    <string name="ppc_book_button">Boek</string>
+    <string name="ppc_donate_button">Doneren</string>
+    <string name="ppc_subscribe_button">Abonneren</string>
+    <string name="ppc_card_number_invalid">Kaartnummer is ongeldig.</string>
+    <string name="ppc_card_expiry_invalid">Ongeldige datum</string>
+    <string name="ppc_card_cvc_invalid">Ongeldige CVV</string>
+
+    <!-- Billing address -->
+    <string name="ppc_billing_header">Factuuradres</string>
+    <string name="ppc_billing_country">Land</string>
+    <string name="ppc_billing_line1">Adresregel 1</string>
+    <string name="ppc_billing_line2">Adresregel 2 (optioneel)</string>
+    <string name="ppc_billing_city">Plaats</string>
+    <string name="ppc_billing_postal_code">Postcode</string>
+    <string name="ppc_billing_field_required">Verplicht</string>
+    <string name="ppc_billing_incomplete">Vul je factuuradres aan</string>
+</resources>

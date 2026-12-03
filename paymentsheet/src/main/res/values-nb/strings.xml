@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ppc_email_label">E-post</string>
+    <string name="ppc_email_error">Vennligst skriv inn en gyldig e-postadresse.</string>
+    <string name="ppc_cardholder_name_label">Kortholderens navn</string>
+    <string name="ppc_card_details_label">Kortdetaljer</string>
+    <string name="ppc_pay_button">Betal %1$s</string>
+    <string name="ppc_save_card_button">Lagre kort</string>
+    <string name="ppc_save_my_info">Lagre informasjonen min for raskere utsjekk.</string>
+    <string name="ppc_processing_button">Behandler…</string>
+    <string name="ppc_card_expires">utløper %1$s/%2$s</string>
+    <string name="ppc_remove">Slett</string>
+    <string name="ppc_footer_privacy_policy">Personvernerklæring</string>
+    <string name="ppc_error_not_completed">Betaling din er ikke fullført. Vennligst prøv igjen.</string>
+    <string name="ppc_book_button">Bestill</string>
+    <string name="ppc_donate_button">Donér</string>
+    <string name="ppc_subscribe_button">Abonner på</string>
+    <string name="ppc_card_number_invalid">Kortnummeret er ugyldig</string>
+    <string name="ppc_card_expiry_invalid">Ugyldig dato</string>
+    <string name="ppc_card_cvc_invalid">Ugyldig CVV</string>
+
+    <!-- Billing address -->
+    <string name="ppc_billing_header">Faktureringsadresse</string>
+    <string name="ppc_billing_country">Land</string>
+    <string name="ppc_billing_line1">Adresselinje 1</string>
+    <string name="ppc_billing_line2">Adresselinje 2 (valgfritt)</string>
+    <string name="ppc_billing_city">By</string>
+    <string name="ppc_billing_postal_code">Postnummer</string>
+    <string name="ppc_billing_field_required">Påkrevd</string>
+    <string name="ppc_billing_incomplete">Fyll ut faktureringsadressen</string>
+</resources>

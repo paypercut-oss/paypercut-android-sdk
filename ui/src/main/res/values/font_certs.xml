@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="com_google_android_gms_fonts_certs">
+        <item>@array/com_google_android_gms_fonts_certs_dev</item>
+        <item>@array/com_google_android_gms_fonts_certs_prod</item>
+    </array>
+
+    <!-- Debug-signed GMS builds (emulators, dev devices) -->
+    <string-array name="com_google_android_gms_fonts_certs_dev">
+        <item>
+            MIIEqDCCA5CgAwIBAgIJANWFuGx90071MA0GCSqGSIb3DQEBBAUAMIGUMQswCQYD
+            VQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNU2FuIEZyYW5j
+            aXNjbzETMBEGA1UEChMKR29vZ2xlIEluYzEXMBEGA1UECxMKR29vZ2xlIEluYzEY
+            MBQGA1UEAxMNR29vZ2xlIEZvbnRzMRIwEAYJKoZIhvcNAQkBFgNIaW1hbGF5YQ==
+        </item>
+    </string-array>
+
+    <!-- Production-signed GMS (real devices) -->
+    <string-array name="com_google_android_gms_fonts_certs_prod">
+        <item>
+            MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCnMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNV
+            BAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBW
+            aWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4G
+            A1UEAxMHQW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKtW
+            LgDYO6IIrgqWbxJOKdoR8qtW0I9Y4sypEwPpt1TTcvZApxsdyxMJsWd/2ZThd7Wi
+            /7/t6fgHdTXTekuXFGr4+mXCiFlUXNXpLRIyOeHAHnNgXpQ/IFKGUMhMxaNUCde7
+            Rp+3YVWaVW6cpbBKmNRhXDYwYwKj2YMSSFxNQGAK4dFZB08KqMEiETvFJeXP1lIJ
+            T9MFZS0sWyijhQoaQhlGLc3wdakFTQ+LbVTIyxVIa3qUlTpMoE6pDiOeOCyNcK2R
+            fRQa8DM6YpYNBQnLPD0TUJBaBU6cQLiTjSHpJfFP+A17BQJbR4TaB00Lp9GomQID
+            AQABo4HuMIHrMB0GA1UdDgQWBBRv0psExs2MB2WBPJFqS6oD0Z3NhjCBuwYDVR0j
+            BIGzMIGwgBRv0psExs2MB2WBPJFqS6oD0Z3NhqF4pHYwdDELMAkGA1UEBhMCVVMx
+            EzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDAS
+            BgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdB
+            bmRyb2lkggEAMAwGA1UdEwQFMAMBAf8wDQYJKoZIhvcNAQEEBQADggEBADk+0vWX
+            KRtJHsHGYaHKGRRaFJRJ8dHEVqcGkRBIKF2Px6MdH8Yw9JiKO5HvEiAJtLJBv1o
+            HuAb3BKBT4tqS7fhNjWKlxGhDKYEWgb0LlO7gQ/VJHzDNTKkiWsE5YJw5g0MDPX
+            UfKJqhicJdJhA==
+        </item>
+    </string-array>
+</resources>

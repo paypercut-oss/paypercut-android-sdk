@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ppc_email_label">Email</string>
+    <string name="ppc_email_error">Kérjük, adj meg egy érvényes email címet.</string>
+    <string name="ppc_cardholder_name_label">Kártyabirtokos neve</string>
+    <string name="ppc_card_details_label">Kártyaadatok</string>
+    <string name="ppc_pay_button">Fizess %1$s</string>
+    <string name="ppc_save_card_button">Kártya mentése</string>
+    <string name="ppc_save_my_info">Mentse el az adataimat a gyorsabb vásárláshoz.</string>
+    <string name="ppc_processing_button">Feldolgozás…</string>
+    <string name="ppc_card_expires">lejár %1$s/%2$s</string>
+    <string name="ppc_remove">Törlés</string>
+    <string name="ppc_footer_privacy_policy">Adatkezelési tájékoztató</string>
+    <string name="ppc_error_authentication_failed">A bank nem tudta hitelesíteni ezt a kártyát. Kérlek, próbáld újra, vagy használj másik kártyát.</string>
+    <string name="ppc_error_threeds">A banki hitelesítés jelenleg nem érhető el. Próbáld újra később, vagy válassz másik fizetési módot.</string>
+    <string name="ppc_error_payment_unavailable">A fizetési adatok jelenleg nem érhetők el. Kérlek, próbáld újra megint.</string>
+    <string name="ppc_error_not_completed">A tranzakció nem fejeződött be. Kérjük, próbáld meg újra.</string>
+    <string name="ppc_error_blik_declined">A BLIK-jóváhagyást elutasították. Próbáld újra.</string>
+    <string name="ppc_error_blik_timeout">A BLIK-jóváhagyás időtúllépés miatt megszakadt. Kérj új BLIK-kódot, majd próbáld újra.</string>
+    <string name="ppc_book_button">Foglalás</string>
+    <string name="ppc_donate_button">Adományozás</string>
+    <string name="ppc_subscribe_button">Előfizetés</string>
+    <string name="ppc_card_number_invalid">A kártyaszám érvénytelen.</string>
+    <string name="ppc_card_expiry_invalid">Érvénytelen dátum</string>
+    <string name="ppc_card_cvc_invalid">Érvénytelen CVV</string>
+
+    <!-- Billing address -->
+    <string name="ppc_billing_header">Számlázási cím</string>
+    <string name="ppc_billing_country">Ország</string>
+    <string name="ppc_billing_line1">Cím 1. sor</string>
+    <string name="ppc_billing_line2">Cím 2. sor (nem kötelező)</string>
+    <string name="ppc_billing_city">Város</string>
+    <string name="ppc_billing_postal_code">Irányítószám</string>
+    <string name="ppc_billing_field_required">Kötelező</string>
+    <string name="ppc_billing_incomplete">Adja meg a teljes számlázási címet</string>
+</resources>

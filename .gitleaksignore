@@ -1,0 +1,3 @@
+# gitleaks false positives. One fingerprint per line: <path>:<rule>:<line>.
+# GooglePayTokenizerTest: a test JSON fixture with an auth-method field matches the generic-api-key rule.
+elements/src/test/kotlin/com/paypercut/checkout/elements/GooglePayTokenizerTest.kt:generic-api-key:39

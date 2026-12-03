@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ppc_email_label">Email</string>
+    <string name="ppc_email_error">Vă rugăm să introduceți o adresă de e-mail validă.</string>
+    <string name="ppc_cardholder_name_label">Numele titularului cardului</string>
+    <string name="ppc_card_details_label">Detalii card</string>
+    <string name="ppc_pay_button">Plătește %1$s</string>
+    <string name="ppc_save_card_button">Salvează cardul</string>
+    <string name="ppc_save_my_info">Salvați datele pentru a finaliza mai rapid comenzile viitoare.</string>
+    <string name="ppc_processing_button">Se procesează…</string>
+    <string name="ppc_card_expires">valabil până la %1$s/%2$s</string>
+    <string name="ppc_remove">Ștergeți</string>
+    <string name="ppc_footer_privacy_policy">Politica de confidențialitate</string>
+    <string name="ppc_error_authentication_failed">Cardul nu a putut fi verificat de banca emitentă. Te rugăm să încerci din nou sau să folosești un alt card.</string>
+    <string name="ppc_error_threeds">Serviciul de verificare prin bancă este momentan indisponibil. Te rugăm să încerci din nou sau să folosești o altă metodă de plată.</string>
+    <string name="ppc_error_payment_unavailable">Detaliile plății sunt momentan indisponibile. Te rugăm să încerci din nou peste câteva momente.</string>
+    <string name="ppc_error_not_completed">Plata nu a fost finalizată. Vă rugăm să încercați din nou.</string>
+    <string name="ppc_error_blik_declined">Autorizarea plății prin BLIK a fost respinsă. Încearcă din nou.</string>
+    <string name="ppc_error_blik_timeout">Autorizarea plății prin BLIK a expirat. Solicită un cod nou și încearcă din nou.</string>
+    <string name="ppc_book_button">Rezervă</string>
+    <string name="ppc_donate_button">Donează</string>
+    <string name="ppc_subscribe_button">Abonați-vă</string>
+    <string name="ppc_card_number_invalid">Numărul cardului este invalid.</string>
+    <string name="ppc_card_expiry_invalid">Dată invalidă</string>
+    <string name="ppc_card_cvc_invalid">CVV invalid</string>
+
+    <!-- Billing address -->
+    <string name="ppc_billing_header">Adresă de facturare</string>
+    <string name="ppc_billing_country">Țară</string>
+    <string name="ppc_billing_line1">Adresă rând 1</string>
+    <string name="ppc_billing_line2">Adresă rând 2 (opțional)</string>
+    <string name="ppc_billing_city">Oraș</string>
+    <string name="ppc_billing_postal_code">Cod poștal</string>
+    <string name="ppc_billing_field_required">Obligatoriu</string>
+    <string name="ppc_billing_incomplete">Completați adresa de facturare</string>
+</resources>

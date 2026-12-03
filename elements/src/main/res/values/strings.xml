@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ppc_hint_card_number" translatable="false">1234 5678 9012 3456</string>
+    <!-- Expiry format is localized (e.g. de "MM/JJ", bg "ММ/ГГ") — see values-xx/strings.xml -->
+    <string name="ppc_hint_expiry">MM/YY</string>
+    <!-- CVV is universal across locales — never translated -->
+    <string name="ppc_hint_cvv" translatable="false">CVV</string>
+</resources>

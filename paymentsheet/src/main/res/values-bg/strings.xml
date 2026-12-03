@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ppc_email_label">Имейл</string>
+    <string name="ppc_email_error">Моля, въведете валиден имейл адрес.</string>
+    <string name="ppc_cardholder_name_label">Име на картодържателя</string>
+    <string name="ppc_card_details_label">Картови данни</string>
+    <string name="ppc_pay_button">Плати %1$s</string>
+    <string name="ppc_save_card_button">Запази карта</string>
+    <string name="ppc_save_my_info">Запазете информацията за по-бързо финализиране на покупката.</string>
+    <string name="ppc_processing_button">Обработка…</string>
+    <string name="ppc_card_expires">изтича на %1$s/%2$s</string>
+    <string name="ppc_remove">Изтриване</string>
+    <string name="ppc_footer_privacy_policy">Политика за Поверителност</string>
+    <string name="ppc_error_authentication_failed">Вашата банка не можа да потвърди тази карта. Моля, опитайте отново или използвайте друга карта.</string>
+    <string name="ppc_error_threeds">Проверката на банката е временно недостъпна. Моля, опитайте отново или използвайте друг метод за плащане.</string>
+    <string name="ppc_error_payment_unavailable">Данните за плащането временно не са налични. Моля, опитайте отново след малко.</string>
+    <string name="ppc_error_not_completed">Вашето плащане не е завършено. Моля, опитайте отново.</string>
+    <string name="ppc_error_blik_declined">Оторизацията с BLIK беше отхвърлена. Моля, опитайте отново.</string>
+    <string name="ppc_error_blik_timeout">Времето за BLIK удостоверяване изтече. Моля, поискайте нов код и опитайте отново.</string>
+    <string name="ppc_book_button">Резервирай</string>
+    <string name="ppc_donate_button">Дари</string>
+    <string name="ppc_subscribe_button">Абониране</string>
+    <string name="ppc_card_number_invalid">Номерът на картата е невалиден.</string>
+    <string name="ppc_card_expiry_invalid">Невалидна дата</string>
+    <string name="ppc_card_cvc_invalid">Невалиден CVV</string>
+
+    <!-- Billing address -->
+    <string name="ppc_billing_header">Адрес за фактуриране</string>
+    <string name="ppc_billing_country">Държава</string>
+    <string name="ppc_billing_line1">Адрес, ред 1</string>
+    <string name="ppc_billing_line2">Адрес, ред 2 (по избор)</string>
+    <string name="ppc_billing_city">Град</string>
+    <string name="ppc_billing_postal_code">Пощенски код</string>
+    <string name="ppc_billing_field_required">Задължително</string>
+    <string name="ppc_billing_incomplete">Попълнете адреса за фактуриране</string>
+</resources>

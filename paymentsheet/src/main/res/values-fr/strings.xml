@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ppc_email_label">Email</string>
+    <string name="ppc_email_error">Veuillez entrer une adresse e-mail valide.</string>
+    <string name="ppc_cardholder_name_label">Nom du titulaires de carte</string>
+    <string name="ppc_card_details_label">Détails de la carte</string>
+    <string name="ppc_pay_button">Payer %1$s</string>
+    <string name="ppc_save_card_button">Enregistrer la carte</string>
+    <string name="ppc_save_my_info">Enregistrez mes informations pour un passage en caisse plus rapide.</string>
+    <string name="ppc_processing_button">Traitement en cours…</string>
+    <string name="ppc_card_expires">expire le %1$s/%2$s</string>
+    <string name="ppc_remove">Supprimer</string>
+    <string name="ppc_footer_privacy_policy">Politique de confidentialité</string>
+    <string name="ppc_error_authentication_failed">Votre banque n\'a pas pu vérifier cette carte. Veuillez réessayer ou utiliser une autre carte.</string>
+    <string name="ppc_error_threeds">La vérification bancaire est temporairement indisponible. Veuillez réessayer ou utiliser un autre moyen de paiement.</string>
+    <string name="ppc_error_payment_unavailable">Les détails du paiement ne sont pas disponibles temporairement. Réessayez dans un instant.</string>
+    <string name="ppc_error_not_completed">Votre paiement n\'a pas été effectué. Veuillez réessayer.</string>
+    <string name="ppc_error_blik_declined">L\'autorisation BLIK a été refusée. Veuillez réessayer.</string>
+    <string name="ppc_error_blik_timeout">L’autorisation BLIK a expiré. Merci de demander un nouveau code et de réessayer.</string>
+    <string name="ppc_book_button">Livre</string>
+    <string name="ppc_donate_button">Faire un don</string>
+    <string name="ppc_subscribe_button">S\'abonner</string>
+    <string name="ppc_card_number_invalid">Le numéro de carte est invalide.</string>
+    <string name="ppc_card_expiry_invalid">Date invalide</string>
+    <string name="ppc_card_cvc_invalid">CVV invalide</string>
+
+    <!-- Billing address -->
+    <string name="ppc_billing_header">Adresse de facturation</string>
+    <string name="ppc_billing_country">Pays</string>
+    <string name="ppc_billing_line1">Adresse ligne 1</string>
+    <string name="ppc_billing_line2">Adresse ligne 2 (facultatif)</string>
+    <string name="ppc_billing_city">Ville</string>
+    <string name="ppc_billing_postal_code">Code postal</string>
+    <string name="ppc_billing_field_required">Obligatoire</string>
+    <string name="ppc_billing_incomplete">Complétez votre adresse de facturation</string>
+</resources>

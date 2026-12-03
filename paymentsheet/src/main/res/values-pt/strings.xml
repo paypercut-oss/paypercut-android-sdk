@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ppc_email_label">E-mail</string>
+    <string name="ppc_email_error">Por favor, insira um e-mail válido.</string>
+    <string name="ppc_cardholder_name_label">Nome do titular do cartão</string>
+    <string name="ppc_card_details_label">Dados do cartão</string>
+    <string name="ppc_pay_button">Pague %1$s</string>
+    <string name="ppc_save_card_button">Guardar cartão</string>
+    <string name="ppc_save_my_info">Guarde as minhas informações para um checkout mais rápido.</string>
+    <string name="ppc_processing_button">Processando…</string>
+    <string name="ppc_card_expires">expira em %1$s/%2$s</string>
+    <string name="ppc_remove">Excluir</string>
+    <string name="ppc_footer_privacy_policy">Política de Privacidade</string>
+    <string name="ppc_error_not_completed">O seu pagamento não foi concluído. Por favor, tente novamente.</string>
+    <string name="ppc_book_button">Reserva</string>
+    <string name="ppc_donate_button">Doar</string>
+    <string name="ppc_subscribe_button">Subscrever</string>
+    <string name="ppc_card_number_invalid">O número do cartão é inválido.</string>
+    <string name="ppc_card_expiry_invalid">Data inválida</string>
+    <string name="ppc_card_cvc_invalid">CVV inválido</string>
+
+    <!-- Billing address -->
+    <string name="ppc_billing_header">Endereço de faturação</string>
+    <string name="ppc_billing_country">País</string>
+    <string name="ppc_billing_line1">Linha de endereço 1</string>
+    <string name="ppc_billing_line2">Linha de endereço 2 (opcional)</string>
+    <string name="ppc_billing_city">Cidade</string>
+    <string name="ppc_billing_postal_code">Código postal</string>
+    <string name="ppc_billing_field_required">Obrigatório</string>
+    <string name="ppc_billing_incomplete">Complete o endereço de faturação</string>
+</resources>

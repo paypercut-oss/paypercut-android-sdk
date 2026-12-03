@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ppc_email_label">Email</string>
+    <string name="ppc_email_error">Zadejte platnou e-mailovou adresu.</string>
+    <string name="ppc_cardholder_name_label">Jméno držitele karty</string>
+    <string name="ppc_card_details_label">Údaje o kartě</string>
+    <string name="ppc_pay_button">Zaplať %1$s</string>
+    <string name="ppc_save_card_button">Uložit kartu</string>
+    <string name="ppc_save_my_info">Uložte moje údaje pro rychlejší pokladnu.</string>
+    <string name="ppc_processing_button">Zpracovávání…</string>
+    <string name="ppc_card_expires">vyprší dne %1$s/%2$s</string>
+    <string name="ppc_remove">Odstranit</string>
+    <string name="ppc_footer_privacy_policy">Zásady ochrany osobních údajů</string>
+    <string name="ppc_error_not_completed">Vaše platba nebyla dokončena. Prosím, zkuste to znovu.</string>
+    <string name="ppc_book_button">Kniha</string>
+    <string name="ppc_donate_button">Darujte</string>
+    <string name="ppc_subscribe_button">Přihlásit se k odběru</string>
+    <string name="ppc_card_number_invalid">Číslo karty je neplatné.</string>
+    <string name="ppc_card_expiry_invalid">Neplatné datum</string>
+    <string name="ppc_card_cvc_invalid">Neplatné CVV</string>
+
+    <!-- Billing address -->
+    <string name="ppc_billing_header">Fakturační adresa</string>
+    <string name="ppc_billing_country">Země</string>
+    <string name="ppc_billing_line1">Adresa – řádek 1</string>
+    <string name="ppc_billing_line2">Adresa – řádek 2 (nepovinné)</string>
+    <string name="ppc_billing_city">Město</string>
+    <string name="ppc_billing_postal_code">PSČ</string>
+    <string name="ppc_billing_field_required">Povinné</string>
+    <string name="ppc_billing_incomplete">Doplňte fakturační adresu</string>
+</resources>

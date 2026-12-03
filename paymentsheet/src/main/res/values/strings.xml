@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Email field -->
+    <string name="ppc_email_label">Email</string>
+    <string name="ppc_email_error">Enter a valid email address</string>
+
+    <!-- Card form -->
+    <string name="ppc_cardholder_name_label">Cardholder name</string>
+    <string name="ppc_card_details_label">Card details</string>
+
+    <!-- Billing address -->
+    <string name="ppc_billing_header">Billing address</string>
+    <string name="ppc_billing_country">Country</string>
+    <string name="ppc_billing_line1">Address line 1</string>
+    <string name="ppc_billing_line2">Address line 2 (optional)</string>
+    <string name="ppc_billing_city">City</string>
+    <string name="ppc_billing_postal_code">Postal code</string>
+    <string name="ppc_billing_field_required">Required</string>
+    <string name="ppc_billing_incomplete">Complete your billing address</string>
+
+    <!-- Separator -->
+    <string name="ppc_or_separator">or pay with</string>
+
+    <!-- Buttons — %1$s is the formatted amount (e.g. "11.00 EUR") -->
+    <string name="ppc_pay_button">Pay %1$s</string>
+    <string name="ppc_save_card_button">Save card</string>
+    <string name="ppc_save_my_info">Save my information for faster checkout</string>
+    <string name="ppc_processing_button">Processing…</string>
+
+    <!-- Error messages shown in the inline banner when the server sends no message of its own.
+         Keyed to server error codes in PaymentSheetViewModel.presetFor(). -->
+    <string name="ppc_generic_error">Something went wrong. Please try again.</string>
+    <string name="ppc_error_session_expired">Payment session expired. Please try again.</string>
+    <string name="ppc_error_not_completed">Your payment has not been completed. Please try again.</string>
+    <string name="ppc_error_card_declined">Your card was declined. Please try again.</string>
+    <string name="ppc_error_authentication_failed">Your bank could not verify this card. Please try again or use another card.</string>
+    <string name="ppc_error_threeds">Bank verification is temporarily unavailable. Please try again or use another payment method.</string>
+    <string name="ppc_error_payment_unavailable">Payment details are temporarily unavailable. Please try again in a moment.</string>
+    <string name="ppc_error_wallet_unavailable">Wallet not available. Please use another payment method.</string>
+    <string name="ppc_error_blik_declined">BLIK authorization was declined. Please try again.</string>
+    <string name="ppc_error_blik_timeout">BLIK authorization timed out. Please request a new code and try again.</string>
+
+    <!-- Payment method selector + BLIK. All strings here are translatable by default; brand names
+         and the numeric placeholder are marked translatable="false" so they are never localized. -->
+    <string name="ppc_method_card">Card Payment</string>
+    <string name="ppc_method_blik" translatable="false">BLIK</string>
+    <string name="ppc_blik_label">BLIK code</string>
+    <string name="ppc_blik_placeholder" translatable="false">123 456</string>
+    <string name="ppc_blik_awaiting">Confirm the payment in your banking app…</string>
+
+    <!-- Saved payment methods -->
+    <!-- %1$s = 2-digit month, %2$s = 4-digit year -->
+    <string name="ppc_card_expires">Expires %1$s/%2$s</string>
+    <string name="ppc_remove">Remove</string>
+
+    <!-- Footer -->
+    <string name="ppc_footer_powered_by">Payment secured and powered by</string>
+    <string name="ppc_footer_brand" translatable="false">Paypercut</string>
+    <string name="ppc_footer_privacy_policy">Privacy Policy</string>
+    <string name="ppc_book_button">Book</string>
+    <string name="ppc_donate_button">Donate</string>
+    <string name="ppc_subscribe_button">Subscribe</string>
+    <string name="ppc_card_number_invalid">Your card number is invalid.</string>
+    <string name="ppc_card_expiry_invalid">Your card\'s expiration date is invalid.</string>
+    <string name="ppc_card_cvc_invalid">Your card\'s security code is invalid.</string>
+</resources>
