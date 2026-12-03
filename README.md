@@ -51,6 +51,27 @@ gpr.user=your-github-username
 gpr.key=ghp_xxxxxxxxxxxxxxxxxxxx
 ```
 
+### Create the GitHub token
+
+1. In GitHub, open **Settings → Developer settings → Personal access tokens → Tokens (classic)** and generate a token with only the `read:packages` scope. Any GitHub account works; it doesn't need access to this repository.
+2. Use a **classic** token. [GitHub Packages accepts only personal access tokens (classic)](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry#authenticating-to-github-packages) for Maven; fine-grained tokens are not accepted.
+3. The same token authenticates both GitHub Packages repositories above.
+4. When the token expires, dependency resolution fails until you generate a new one.
+
+### CI
+
+Store the token as a CI secret and expose it as `GITHUB_ACTOR` / `GITHUB_TOKEN`, which the repository configuration above falls back to. In GitHub Actions:
+
+```yaml
+- name: Build
+  run: ./gradlew assembleRelease
+  env:
+    GITHUB_ACTOR: your-github-username
+    GITHUB_TOKEN: ${{ secrets.PAYPERCUT_PACKAGES_TOKEN }}
+```
+
+Use your own token secret: a workflow's built-in `GITHUB_TOKEN` can read only packages its repository has been granted access to.
+
 **Requirements:** `minSdkVersion 28`, Jetpack Compose.
 
 ---
