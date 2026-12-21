@@ -170,4 +170,12 @@ class GooglePayTokenizerTest {
             tokenize(MockResponse().setBody("""{"google_pay":{"id":" ","card":$cardJson}}"""))
         }
     }
+
+    @Test fun `live mode uses the production endpoint`() {
+        assertEquals("https://api.basistheory.com", GooglePayTokenizer.baseUrl(livemode = true))
+    }
+
+    @Test fun `test mode uses the test-tenant endpoint`() {
+        assertEquals("https://api.test.basistheory.com", GooglePayTokenizer.baseUrl(livemode = false))
+    }
 }

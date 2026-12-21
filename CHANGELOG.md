@@ -12,6 +12,14 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). A release is
 
 ## [Unreleased]
 
+### Fixed
+- Google Pay appears only when Paypercut reports it `active` for the account, with a tenant id and Google merchant id. The hard-coded fallback merchant id and gateway merchant id are removed.
+- Google Pay tokens from test-mode sessions are tokenized against the Basis Theory test endpoint (`api.test.basistheory.com`).
+- The SDK now declares the `com.google.android.gms.wallet.api.enabled` manifest entry the Google Pay API requires.
+
+### Added
+- README: Google Pay setup (sandbox, and production access for live).
+
 ## [2.0.3] - 2026-12-02
 
 First public release of the Paypercut Android SDK.

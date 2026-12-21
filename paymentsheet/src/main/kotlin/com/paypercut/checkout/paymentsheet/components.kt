@@ -865,7 +865,7 @@ internal fun SavedPaymentMethodRow(
  *   5. onToken(tokenizedCard) → the sheet creates the payment method
  *
  * Requirements:
- *   - a gateway merchant id (session.btTenantId) must be available in live mode
+ *   - Paypercut has enabled Google Pay for the account (see [resolveGooglePayParams])
  *   - Play Services must be available on the device
  */
 @Composable
@@ -887,12 +887,7 @@ internal fun GooglePayButton(
     var isBusy by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
-    // Wallet tokenization credentials from the wallet config — not the publishable key. Loaded once
-    // by the ViewModel on session load.
-    val btTenantId = walletConfig?.btTenantId ?: session.btTenantId
-    val googlePayMerchantRef = walletConfig?.googlePayMerchantRef
-        ?: session.domain?.wallets?.googlePay?.merchantRef
-        ?: "BCR2DN5T735375Y7"  // Google's public test merchant ID (sandbox fallback)
+    val params = resolveGooglePayParams(walletConfig, session) ?: return
 
     val walletOptions = remember(session.livemode) {
         com.google.android.gms.wallet.Wallet.WalletOptions.Builder()
@@ -942,9 +937,6 @@ internal fun GooglePayButton(
 
     // Check availability on mount.
     LaunchedEffect(paymentsClient) {
-        if (btTenantId == null && session.livemode) {
-            return@LaunchedEffect  // live mode requires a gateway merchant id
-        }
         runCatching {
             val isReadyRequest = com.google.android.gms.wallet.IsReadyToPayRequest.fromJson(
                 buildIsReadyToPayJson()
@@ -961,8 +953,8 @@ internal fun GooglePayButton(
     )
     val paymentDataRequestJson = buildPaymentDataRequestJson(
         billingAddressRequired = billingAddressRequired,
-        btTenantId = btTenantId ?: "sandbox-tenant",
-        googleMerchantId = googlePayMerchantRef,
+        btTenantId = params.gatewayMerchantId,
+        googleMerchantId = params.merchantId,
         merchantName = merchantName,
         amountStr = amountStr,
         currencyIso = session.currency.iso.uppercase(),

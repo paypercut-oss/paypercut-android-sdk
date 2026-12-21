@@ -25,7 +25,12 @@ import java.util.UUID
  */
 object GooglePayTokenizer {
 
-    internal const val DEFAULT_BASE_URL = "https://api.basistheory.com"
+    internal const val LIVE_BASE_URL = "https://api.basistheory.com"
+
+    /** Basis Theory requires test-tenant traffic to use its dedicated test endpoint. */
+    internal const val TEST_BASE_URL = "https://api.test.basistheory.com"
+
+    internal fun baseUrl(livemode: Boolean): String = if (livemode) LIVE_BASE_URL else TEST_BASE_URL
 
     /**
      * Lifetime requested for the Google Pay resource the vault creates. Without `expires_at` the
@@ -55,7 +60,7 @@ object GooglePayTokenizer {
         encryptedPaymentToken: String,
         publishableKey: String,
         livemode: Boolean,
-    ): TokenizedCard = tokenize(encryptedPaymentToken, publishableKey, DEFAULT_BASE_URL)
+    ): TokenizedCard = tokenize(encryptedPaymentToken, publishableKey, baseUrl(livemode))
 
     internal suspend fun tokenize(
         encryptedPaymentToken: String,
