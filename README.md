@@ -40,7 +40,7 @@ dependencyResolutionManagement {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.paypercut:checkout-android:2.0.3")
+    implementation("com.paypercut:checkout-android:2.0.4")
 }
 ```
 
@@ -471,7 +471,7 @@ For the full contract and the outcome fields, see:
 You control which methods appear through the config you pass:
 
 - **Card** — an inline card form. Shown when `"card"` is in `paymentMethodTypes` (the default). When `allowSaveCard` is on, a "save card" checkbox lets the buyer opt in to reuse the card later.
-- **Google Pay** — the native Google Pay button appears when the device supports it and your account has it enabled. Google Pay also returns the buyer's billing address.
+- **Google Pay** — the native Google Pay button appears when the device supports it and Paypercut has enabled Google Pay for your account. Google Pay also returns the buyer's billing address. See [Google Pay setup](#google-pay-setup).
 - **Saved cards** — pass one or more `savedPaymentMethods` (fetched server-to-server for your customer) and they're offered for one-tap selection; selecting one returns its `pm_…` as-is.
 - **BLIK** (Poland / PLN) — add `"blik"` to `paymentMethodTypes`. Returns the entered **code** (`PaymentMethodResult.Blik`), not a payment method — your backend confirms the payment with the code and polls the result.
 
@@ -479,6 +479,24 @@ You control which methods appear through the config you pass:
 
 - `billingAddressCollection` controls the billing-address section. `required` always shows it; `auto` (default) shows it only when you supply a `billingAddress` prefill (rendered collapsed to a summary the buyer can expand and edit). Google Pay requests the buyer's billing address under the same rule. The collected address comes back on `pm.billingDetails.address`.
 - `customerEmail` hides the sheet's email field and uses the value for `billing_details` and the 3-D Secure cardholder — pass it when you already know who the buyer is.
+
+### Google Pay setup
+
+Make sure all of these are true, or Google Pay won't appear / won't complete:
+
+- [ ] Google Pay is enabled for your Paypercut account.
+- [ ] You test on a **real device or emulator with Google Play services** and a Google account signed in.
+- [ ] For **live** payments, your app has production access to the Google Pay API (below).
+
+The SDK declares the `com.google.android.gms.wallet.api.enabled` manifest entry the Google Pay API needs, so you don't add it yourself.
+
+**Sandbox** — with test keys the sheet runs Google Pay in Google's `TEST` environment. No Google registration is needed, and Google returns test card data.
+
+**Live** — with live keys the sheet runs Google Pay in Google's `PRODUCTION` environment, which Google allows only for approved apps:
+
+1. Complete Google's [integration checklist](https://developers.google.com/pay/api/android/guides/test-and-deploy/integration-checklist) with a test build.
+2. [Request production access](https://developers.google.com/pay/api/android/guides/test-and-deploy/request-prod-access) for your app's package name in the Google Pay & Wallet Console and submit it for Google's review.
+3. Once approved, test with a **release-signed** build of the approved package name.
 
 ## Save a card for future payments
 
