@@ -27,7 +27,6 @@ object GooglePayTokenizer {
 
     internal const val LIVE_BASE_URL = "https://api.basistheory.com"
 
-    /** Basis Theory requires test-tenant traffic to use its dedicated test endpoint. */
     internal const val TEST_BASE_URL = "https://api.test.basistheory.com"
 
     internal fun baseUrl(livemode: Boolean): String = if (livemode) LIVE_BASE_URL else TEST_BASE_URL

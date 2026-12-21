@@ -175,7 +175,7 @@ class GooglePayTokenizerTest {
         assertEquals("https://api.basistheory.com", GooglePayTokenizer.baseUrl(livemode = true))
     }
 
-    @Test fun `test mode uses the test-tenant endpoint`() {
+    @Test fun `test mode uses the test endpoint`() {
         assertEquals("https://api.test.basistheory.com", GooglePayTokenizer.baseUrl(livemode = false))
     }
 }

@@ -484,7 +484,7 @@ You control which methods appear through the config you pass:
 
 Make sure all of these are true, or Google Pay won't appear / won't complete:
 
-- [ ] Google Pay is enabled for your Paypercut account. The sheet shows the button only when Paypercut reports Google Pay as `active` for your account, and it uses the Google merchant id Paypercut returns.
+- [ ] Google Pay is enabled for your Paypercut account.
 - [ ] You test on a **real device or emulator with Google Play services** and a Google account signed in.
 - [ ] For **live** payments, your app has production access to the Google Pay API (below).
 

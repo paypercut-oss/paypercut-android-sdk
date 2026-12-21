@@ -5,20 +5,17 @@ import com.paypercut.checkout.elements.WalletConfig
 
 /** The account-level values a Google Pay payment request needs. */
 internal data class GooglePayParams(
-    /** Basis Theory tenant id, sent as the request's `gatewayMerchantId`. */
+    /** Sent as the request's `gatewayMerchantId`. */
     val gatewayMerchantId: String,
-    /** Google merchant id returned by Paypercut, sent as `merchantInfo.merchantId`. */
+    /** Sent as `merchantInfo.merchantId`. */
     val merchantId: String,
 )
 
 internal const val GOOGLE_PAY_ACTIVE = "active"
 
 /**
- * Returns the Google Pay request values when the server has enabled Google Pay for this account,
- * or null to hide the button. Device readiness (`isReadyToPay`) is checked separately.
- *
- * Requires the wallet config (it carries the tokenization key), an `active` Google Pay wallet, a
- * tenant id and a merchant ref. Session values are used only when the wallet config lacks them.
+ * Returns the Google Pay request values when Google Pay is enabled for this account, or null to
+ * hide the button. Device readiness (`isReadyToPay`) is checked separately.
  */
 internal fun resolveGooglePayParams(walletConfig: WalletConfig?, session: CheckoutSession): GooglePayParams? {
     if (walletConfig == null || walletConfig.btPublicKey.isBlank()) return null
