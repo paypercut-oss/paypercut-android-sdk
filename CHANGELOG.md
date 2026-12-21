@@ -12,7 +12,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). A release is
 
 ## [Unreleased]
 
-## [2.1.0] - 2026-12-21
+## [2.0.4] - 2026-12-21
 
 ### Fixed
 - Google Pay appears only when Paypercut reports it `active` for the account, with a tenant id and Google merchant id. The hard-coded fallback merchant id and gateway merchant id are removed.
@@ -52,6 +52,6 @@ First public release of the Paypercut Android SDK.
 ### Requirements
 - `minSdkVersion 28`, Jetpack Compose.
 
-[Unreleased]: https://github.com/paypercut-oss/paypercut-android-sdk/compare/v2.1.0...HEAD
-[2.1.0]: https://github.com/paypercut-oss/paypercut-android-sdk/compare/v2.0.3...v2.1.0
+[Unreleased]: https://github.com/paypercut-oss/paypercut-android-sdk/compare/v2.0.4...HEAD
+[2.0.4]: https://github.com/paypercut-oss/paypercut-android-sdk/compare/v2.0.3...v2.0.4
 [2.0.3]: https://github.com/paypercut-oss/paypercut-android-sdk/releases/tag/v2.0.3

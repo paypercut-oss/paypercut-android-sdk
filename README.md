@@ -40,7 +40,7 @@ dependencyResolutionManagement {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.paypercut:checkout-android:2.1.0")
+    implementation("com.paypercut:checkout-android:2.0.4")
 }
 ```
 
