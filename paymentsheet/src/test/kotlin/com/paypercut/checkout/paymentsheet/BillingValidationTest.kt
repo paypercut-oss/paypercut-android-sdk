@@ -101,4 +101,8 @@ class BillingValidationTest {
         assertFalse(showBillingIncompleteHint(emptySet(), emptySet()))
         assertTrue(showBillingIncompleteHint(setOf(BillingField.LINE1), setOf(BillingField.LINE1)))
     }
+
+    @Test fun `required placeholders end with an asterisk`() {
+        assertEquals("Country *", requiredPlaceholder("Country"))
+    }
 }

@@ -274,7 +274,7 @@ internal fun BillingForm(
                 BorderedTextField(
                     value = line1,
                     onValueChange = onLine1Change,
-                    placeholder = stringResource(R.string.ppc_billing_line1),
+                    placeholder = requiredPlaceholder(stringResource(R.string.ppc_billing_line1)),
                     capitalization = KeyboardCapitalization.Words,
                     isError = BillingField.LINE1 in errors,
                     onFocusGained = onLaterFieldFocused,
@@ -293,7 +293,7 @@ internal fun BillingForm(
                     BorderedTextField(
                         value = postalCode,
                         onValueChange = onPostalCodeChange,
-                        placeholder = stringResource(R.string.ppc_billing_postal_code),
+                        placeholder = requiredPlaceholder(stringResource(R.string.ppc_billing_postal_code)),
                         isError = BillingField.POSTAL_CODE in errors,
                         onFocusGained = onLaterFieldFocused,
                         onFocusLost = { onFieldLeft(BillingField.POSTAL_CODE) },
@@ -303,7 +303,7 @@ internal fun BillingForm(
                     BorderedTextField(
                         value = city,
                         onValueChange = onCityChange,
-                        placeholder = stringResource(R.string.ppc_billing_city),
+                        placeholder = requiredPlaceholder(stringResource(R.string.ppc_billing_city)),
                         capitalization = KeyboardCapitalization.Words,
                         isError = BillingField.CITY in errors,
                         onFocusGained = onLaterFieldFocused,
@@ -370,7 +370,7 @@ private fun CountryDropdown(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = label ?: stringResource(R.string.ppc_billing_country),
+                text = label ?: requiredPlaceholder(stringResource(R.string.ppc_billing_country)),
                 style = MaterialTheme.typography.bodyLarge,
                 color = if (label == null) fieldPlaceholderColor()
                         else MaterialTheme.colorScheme.onSurface,
