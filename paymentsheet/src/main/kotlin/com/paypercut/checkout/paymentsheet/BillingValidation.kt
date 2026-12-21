@@ -5,6 +5,9 @@ import com.paypercut.checkout.core.models.BillingAddress
 /** The billing fields a payment requires. Address line 2 is optional, so it isn't listed. */
 internal enum class BillingField { COUNTRY, LINE1, CITY, POSTAL_CODE }
 
+/** A required billing field's placeholder, marked with an asterisk. */
+internal fun requiredPlaceholder(label: String): String = "$label *"
+
 /** The required billing fields that are blank. */
 internal fun missingBillingFields(
     country: String?,
