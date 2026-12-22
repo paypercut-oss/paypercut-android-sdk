@@ -62,6 +62,10 @@ sealed interface PaymentMethodResult {
     /** The customer dismissed the sheet without producing a payment method. */
     data object Cancelled : PaymentMethodResult
 
-    /** Producing the payment method failed (e.g. tokenization or the create call). */
+    /**
+     * The sheet could not load, so no payment method can be produced. [message] is safe to show the
+     * buyer. Errors during a payment attempt keep the sheet open for a retry and arrive only as
+     * [PaypercutEvent.Error].
+     */
     data class Failed(val message: String) : PaymentMethodResult
 }

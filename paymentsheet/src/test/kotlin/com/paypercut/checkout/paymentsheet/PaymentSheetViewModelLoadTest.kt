@@ -3,6 +3,7 @@ package com.paypercut.checkout.paymentsheet
 import com.paypercut.checkout.core.api.PaypercutApiException
 import com.paypercut.checkout.core.models.CheckoutSession
 import com.paypercut.checkout.core.models.PaypercutConfig
+import com.paypercut.checkout.core.models.PaymentMethodResult
 import com.paypercut.checkout.core.models.PaypercutErrorDetails
 import com.paypercut.checkout.core.models.PaypercutErrorStage
 import com.paypercut.checkout.core.models.PaypercutEvent
@@ -83,7 +84,7 @@ class PaymentSheetViewModelLoadTest {
             )
         }
         val shown = "$generic\nRef: account_mismatch"
-        assertEquals(PaymentSheetState.Failed(shown), state)
+        assertEquals(PaymentSheetState.Result(PaymentMethodResult.Failed(shown)), state)
         assertEquals(listOf(PaypercutEvent.Error("account_mismatch", shown)), events)
         assertEquals(
             PaypercutErrorDetails(
@@ -105,7 +106,7 @@ class PaymentSheetViewModelLoadTest {
             )
         }
         val shown = "$generic\nRef: account_invalid · req_1"
-        assertEquals("the API's own text is never shown", PaymentSheetState.Failed(shown), state)
+        assertEquals("the API's own text is never shown", PaymentSheetState.Result(PaymentMethodResult.Failed(shown)), state)
         assertEquals(listOf(PaypercutEvent.Error("account_invalid", shown)), events)
         assertEquals("No access.", reported.single().detail)
         assertEquals("req_1", reported.single().requestId)
@@ -114,10 +115,23 @@ class PaymentSheetViewModelLoadTest {
     @Test fun `a network failure fails the load with a generic message and no code`() = runTest(dispatcher) {
         val (state, events) = load { throw java.io.IOException("unreachable") }
         val shown = "$generic\nRef: network"
-        assertEquals(PaymentSheetState.Failed(shown), state)
+        assertEquals(PaymentSheetState.Result(PaymentMethodResult.Failed(shown)), state)
         assertEquals(listOf(PaypercutEvent.Error(null, shown)), events)
         assertEquals(PaypercutErrorStage.sessionLoad, reported.single().stage)
         assertEquals("unreachable", reported.single().detail)
+    }
+
+    @Test fun `a failed load emits the Error event before the Failed result`() = runTest(dispatcher) {
+        val vm = viewModel { throw java.io.IOException("unreachable") }
+        val timeline = mutableListOf<String>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            vm.events.collect { timeline += "event:${it::class.simpleName}" }
+        }
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            vm.uiState.collect { if (it is PaymentSheetState.Result) timeline += "result:${it.result::class.simpleName}" }
+        }
+        advanceUntilIdle()
+        assertEquals(listOf("event:Error", "result:Failed"), timeline)
     }
 
     @Test fun `a successful load renders the form with the loaded wallet config`() = runTest(dispatcher) {

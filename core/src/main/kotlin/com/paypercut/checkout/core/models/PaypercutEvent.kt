@@ -40,7 +40,4 @@ sealed interface PaypercutEvent {
 
     /** A recoverable error was shown in the sheet. [code] is the Paypercut error code when available. */
     data class Error(val code: String?, val message: String) : PaypercutEvent
-
-    /** The checkout session has expired. */
-    object Expired : PaypercutEvent
 }

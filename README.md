@@ -296,7 +296,7 @@ paypercut.PaymentSheet(
         savedPaymentMethods = SavedPmMode.ENABLED,  // ENABLED | REMOVE_ALLOWED | DISABLED
     ),
     onEvent = { event ->
-        // Loaded | Processing | PaymentMethodCreated | BlikCodeEntered | Error | Expired
+        // Loaded | Processing | PaymentMethodCreated | BlikCodeEntered | Error
     },
     onResult = { result ->
         when (result) {
@@ -337,10 +337,16 @@ paypercut.PaymentSheet { result ->
             confirmBlikOnYourBackend(result.code)
         }
         is PaymentMethodResult.Cancelled -> { /* buyer dismissed the sheet */ }
-        is PaymentMethodResult.Failed    -> showError(result.message)
+        is PaymentMethodResult.Failed    -> {
+            // The sheet could not load (for example no network or an invalid key), so no payment
+            // method can be produced. Close the sheet and show result.message or your own error.
+            showError(result.message)
+        }
     }
 }
 ```
+
+`Failed` is returned only when the sheet cannot load. An error during a payment attempt (a declined card, a failed 3-D Secure check) keeps the sheet open so the buyer can retry; it arrives as an `Error` event, not as a result.
 
 For a card / Google Pay / saved card you get a **payment method** — your backend charges it. For **BLIK** you get the entered **code** — your backend confirms the payment with it and polls for the result. Either way, the SDK does not move money.
 
@@ -359,7 +365,6 @@ paypercut.PaymentSheet(
             is PaypercutEvent.PaymentMethodCreated -> { /* id, type, wallet */ }
             is PaypercutEvent.BlikCodeEntered      -> { /* code */ }
             is PaypercutEvent.Error                -> { /* code, message */ }
-            is PaypercutEvent.Expired              -> {}
         }
     },
 ) { result -> /* … */ }

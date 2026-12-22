@@ -18,6 +18,10 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). A release is
 ### Changed
 - Errors without a translated message show the generic message with a reference line (error code and request id) instead of API or provider text. Google Pay failures show the wallet-unavailable message.
 - `PaypercutApiException` carries the `requestId` of the failed call.
+- `PaymentMethodResult.Failed` is now returned when the sheet cannot load, after the `Error` event. Errors during a payment attempt still keep the sheet open and arrive only as `Error` events.
+
+### Removed
+- `PaypercutEvent.Expired`. It was never emitted; remove it from your `when (event)` branches. A session that expires arrives as an `Error` event with code `session_expired`.
 
 ### Fixed
 - A card whose 3-D Secure version is older than 2.2.0 now shows "This card can't be verified in the app. Please use another card." instead of a temporary-unavailability message. With `proceedOnThreeDSUnavailable`, the sheet continues without 3-D Secure.
