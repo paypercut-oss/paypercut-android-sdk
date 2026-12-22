@@ -875,8 +875,10 @@ internal fun GooglePayButton(
     // Request the buyer's billing address from Google Pay, per the session's billing rule.
     billingAddressRequired: Boolean,
     onToken: (TokenizedCard, walletEmail: String?, walletBilling: BillingAddress?) -> Unit,
-    // Called when the returned Google Pay token fails to tokenize into the vault (not on buyer cancel).
+    // Called when the returned Google Pay token fails to tokenize (not on buyer cancel).
     onTokenizeError: (Throwable) -> Unit = {},
+    // Called when Google Pay itself fails before returning a payment (not on buyer cancel).
+    onWalletError: (Throwable) -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -885,7 +887,6 @@ internal fun GooglePayButton(
 
     var isAvailable by remember { mutableStateOf(false) }
     var isBusy by remember { mutableStateOf(false) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
 
     val params = resolveGooglePayParams(walletConfig, session) ?: return
 
@@ -924,7 +925,7 @@ internal fun GooglePayButton(
                     }.onSuccess { token ->
                         isBusy = false; onToken(token, walletEmail, walletBilling)
                     }.onFailure { e ->
-                        isBusy = false; errorMessage = e.message; onTokenizeError(e)
+                        isBusy = false; onTokenizeError(e)
                     }
                 }
             } else {
@@ -964,7 +965,6 @@ internal fun GooglePayButton(
     val onGooglePayClick: () -> Unit = {
         if (!isBusy) {
             isBusy = true
-            errorMessage = null
             scope.launch {
                 val paymentDataRequest = com.google.android.gms.wallet.PaymentDataRequest.fromJson(
                     paymentDataRequestJson
@@ -987,7 +987,7 @@ internal fun GooglePayButton(
                     }.onSuccess { token ->
                         isBusy = false; onToken(token, walletEmail, walletBilling)
                     }.onFailure { e ->
-                        isBusy = false; errorMessage = e.message; onTokenizeError(e)
+                        isBusy = false; onTokenizeError(e)
                     }
                 }.onFailure { e ->
                     // ResolvableApiException means the sheet needs an Activity to present.
@@ -998,12 +998,8 @@ internal fun GooglePayButton(
                         paymentDataLauncher.launch(intentSender)
                     } else {
                         isBusy = false
-                        if (e.message?.contains("cancel", ignoreCase = true) == true ||
-                            e.message?.contains("CANCELED", ignoreCase = true) == true) {
-                            errorMessage = null  // user canceled — silent
-                        } else {
-                            errorMessage = e.message
-                        }
+                        val canceled = e.message?.contains("cancel", ignoreCase = true) == true
+                        if (!canceled) onWalletError(e)
                     }
                 }
             }
@@ -1030,14 +1026,6 @@ internal fun GooglePayButton(
             enabled = !isBusy,
             modifier = Modifier.fillMaxWidth().height(48.dp),
         )
-        errorMessage?.let { msg ->
-            Text(
-                text = msg,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
         // Separator below the wallet row — always rendered as part of this composable
         // so the parent (PaymentSheetContent) doesn't need to track availability.
         Spacer(Modifier.height(12.dp))

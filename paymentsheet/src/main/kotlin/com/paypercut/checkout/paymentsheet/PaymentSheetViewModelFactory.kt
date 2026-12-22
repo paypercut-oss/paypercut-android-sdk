@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.paypercut.checkout.core.PaypercutEnvironment
 import com.paypercut.checkout.core.models.PaypercutConfig
+import com.paypercut.checkout.core.models.PaypercutErrorDetails
 import com.paypercut.checkout.core.threeds.ThreeDSProvider
 import com.paypercut.checkout.core.transport.ConfirmTransport
 import com.paypercut.checkout.core.transport.ConfirmationSessionApi
@@ -21,6 +22,7 @@ internal class PaymentSheetViewModelFactory(
     private val confirmationSessions: ConfirmationSessionApi,
     private val onConfirmationSession: (String) -> Unit = {},
     private val threeDSProvider: ThreeDSProvider? = null,
+    private val onError: (PaypercutErrorDetails) -> Unit = {},
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T =
@@ -45,5 +47,7 @@ internal class PaymentSheetViewModelFactory(
             confirmationSessions = confirmationSessions,
             onConfirmationSession = onConfirmationSession,
             threeDSProvider = threeDSProvider,
+            onError = onError,
+            log = { if (config.enableLogging) android.util.Log.d("Paypercut", it) },
         ) as T
 }

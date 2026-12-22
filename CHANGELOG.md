@@ -12,7 +12,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). A release is
 
 ## [Unreleased]
 
+### Added
+- `Paypercut.lastError` with the code, buyer message, technical detail, request id and stage (`session_load`, `confirmation_session`, `tokenization`, `wallet`, `three_ds`, `payment_method_create`) of the most recent error the sheet showed.
+
 ### Changed
+- Errors without a translated message show the generic message with a reference line (error code and request id) instead of API or provider text. Google Pay failures show the wallet-unavailable message.
+- `PaypercutApiException` carries the `requestId` of the failed call.
 - `PaymentMethodResult.Failed` is now returned when the sheet cannot load, after the `Error` event. Errors during a payment attempt still keep the sheet open and arrive only as `Error` events.
 
 ### Removed
