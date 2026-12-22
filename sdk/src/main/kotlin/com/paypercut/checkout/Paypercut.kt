@@ -4,6 +4,7 @@ import android.content.Context
 import com.paypercut.checkout.core.PaypercutEnvironment
 import com.paypercut.checkout.core.models.Appearance
 import com.paypercut.checkout.core.models.PaypercutConfig
+import com.paypercut.checkout.core.models.PaypercutErrorDetails
 import com.paypercut.checkout.core.transport.BffProxyTransport
 import com.paypercut.checkout.core.transport.ConfirmTransport
 import com.paypercut.checkout.elements.PaypercutElements
@@ -68,6 +69,14 @@ class Paypercut(
 
     /** The 3DS session created by the most recent [handleNextAction] retrigger. */
     var lastThreeDSSessionId: String? = null
+        internal set
+
+    /**
+     * Details of the most recent error the payment sheet showed: its code, the message the buyer saw,
+     * the technical reason, the request id and the step that failed. For logging and support only.
+     */
+    @Volatile
+    var lastError: PaypercutErrorDetails? = null
         internal set
 
     val config: PaypercutConfig = PaypercutConfig(

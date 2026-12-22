@@ -22,6 +22,7 @@ import kotlinx.coroutines.test.setMain
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
+import com.paypercut.checkout.core.models.PaypercutErrorStage
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -47,6 +48,8 @@ class ThreeDSUnavailableTest {
         override suspend fun detachPaymentMethod(paymentMethodId: String) = error("unused")
     }
 
+    private val reported = mutableListOf<com.paypercut.checkout.core.models.PaypercutErrorDetails>()
+
     @Before fun setUp() {
         Dispatchers.setMain(dispatcher)
         server = MockWebServer().apply { start() }
@@ -67,6 +70,7 @@ class ThreeDSUnavailableTest {
             strings = { "string:$it" },
             config = config,
             confirmationSessions = ConfirmationSessionApi(baseUrl, publishableKey = config.publishableKey),
+            onError = { reported += it },
         )
         val events = mutableListOf<PaypercutEvent>()
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.events.toList(events) }
@@ -81,6 +85,8 @@ class ThreeDSUnavailableTest {
         assertEquals(expected, state.errorMessage)
         assertEquals(false, state.isProcessing)
         assertEquals(PaypercutEvent.Error("threeds_unavailable", expected), events.last())
+        assertEquals(PaypercutErrorStage.threeDS, reported.single().stage)
+        assertEquals("the 3-D Secure session could not be created", reported.single().detail)
     }
 
     private fun viewModel(baseUrl: String, proceed: Boolean) = PaymentSheetViewModel(
@@ -91,6 +97,7 @@ class ThreeDSUnavailableTest {
         strings = { "string:$it" },
         config = config.copy(proceedOnThreeDSUnavailable = proceed),
         confirmationSessions = ConfirmationSessionApi(baseUrl, publishableKey = config.publishableKey),
+        onError = { reported += it },
     )
 
     @Test fun `a card whose 3-D Secure version is too old stops with its own message`() = runTest(dispatcher) {
@@ -107,6 +114,11 @@ class ThreeDSUnavailableTest {
         val expected = "string:${R.string.ppc_error_threeds_version_unsupported}"
         assertEquals(expected, (vm.uiState.value as PaymentSheetState.Ready).errorMessage)
         assertEquals(PaypercutEvent.Error("threeds_unavailable", expected), events.last())
+        val details = reported.single()
+        assertEquals(PaypercutErrorStage.threeDS, details.stage)
+        assertEquals("threeds_unavailable", details.code)
+        assertEquals(expected, details.message)
+        assertEquals("3-D Secure version 2.1.0 is not supported in-app: Unsupported message version: 2.1.0", details.detail)
     }
 
     @Test fun `with proceedOnThreeDSUnavailable a too-old version is reported and the payment continues`() = runTest(dispatcher) {

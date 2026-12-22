@@ -12,6 +12,8 @@ import com.paypercut.checkout.core.models.CheckoutStatus
 import com.paypercut.checkout.core.models.PaymentMethodCreated
 import com.paypercut.checkout.core.models.PaymentMethodResult
 import com.paypercut.checkout.core.models.PaymentMode
+import com.paypercut.checkout.core.models.PaypercutErrorDetails
+import com.paypercut.checkout.core.models.PaypercutErrorStage
 import com.paypercut.checkout.core.models.PaypercutEvent
 import com.paypercut.checkout.core.models.TokenizedCard
 import com.paypercut.checkout.core.threeds.ThreeDSAuthentication
@@ -55,6 +57,10 @@ internal class PaymentSheetViewModel(
     // Optional 3-D Secure provider. When set, a manual-card payment runs 3DS before the payment
     // method is created; null skips 3DS.
     private val threeDSProvider: ThreeDSProvider? = null,
+    // Receives the details of every error shown to the buyer (exposed as `Paypercut.lastError`).
+    private val onError: (PaypercutErrorDetails) -> Unit = {},
+    // Development log line, used only when the integrator enables logging.
+    private val log: (String) -> Unit = {},
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<PaymentSheetState>(PaymentSheetState.Loading)
@@ -84,9 +90,9 @@ internal class PaymentSheetViewModel(
                     emit(PaypercutEvent.Loaded)
                 }
                 .onFailure { e ->
-                    val message = messageFor(e)
-                    _uiState.value = PaymentSheetState.Failed(message)
-                    emit(PaypercutEvent.Error((e as? PaypercutApiException)?.code, message))
+                    reportError(PaypercutErrorStage.sessionLoad, (e as? PaypercutApiException)?.code, e) { message ->
+                        _uiState.value = PaymentSheetState.Failed(message)
+                    }
                 }
         }
     }
@@ -138,11 +144,13 @@ internal class PaymentSheetViewModel(
                         ThreeDSAuthentication(ThreeDSOutcome.Failed(e.message ?: "threeds_error"))
                     }
                 }
-                when (auth.outcome) {
+                when (val outcome = auth.outcome) {
                     is ThreeDSOutcome.Failed -> {
-                        val message = strings(R.string.ppc_error_authentication_failed)
-                        showForm(errorMessage = message)
-                        emit(PaypercutEvent.Error("threeds_authentication_failed", message))
+                        reportError(
+                            PaypercutErrorStage.threeDS,
+                            "threeds_authentication_failed",
+                            detail = outcome.reason,
+                        ) { message -> showForm(errorMessage = message) }
                         return@launch
                     }
                     is ThreeDSOutcome.Authenticated ->
@@ -159,7 +167,7 @@ internal class PaymentSheetViewModel(
                 )
             }.onSuccess { pmId ->
                 emitCreated(pmId, tokenizedCard.walletType, email, tokenizedCard.cardholderName, tokenizedCard.saveCard, billing)
-            }.onFailure(::showFailure)
+            }.onFailure { showFailure(it, PaypercutErrorStage.paymentMethodCreate) }
         }
     }
 
@@ -181,7 +189,7 @@ internal class PaymentSheetViewModel(
             confirmationSessions.sendTokenizationSucceeded(id, tokenizedCard)
             id
         }.getOrElse { e ->
-            showFailure(e)
+            showFailure(e, PaypercutErrorStage.confirmationSession)
             null
         }
 
@@ -203,17 +211,48 @@ internal class PaymentSheetViewModel(
      */
     internal suspend fun stopThreeDSUnavailable(threeDSSessionId: String?, failure: ThreeDSSessionStartFailure) {
         confirmationSessions.reportThreeDSSessionStartFailure(threeDSSessionId, failure)
-        val message = strings(
-            if (failure.unsupportedVersion != null) R.string.ppc_error_threeds_version_unsupported else R.string.ppc_error_threeds,
-        )
-        showForm(errorMessage = message)
-        emit(PaypercutEvent.Error(ThreeDSSessionStartFailure.ERROR_CODE, message))
+        val versionMessage = failure.unsupportedVersion?.let { strings(R.string.ppc_error_threeds_version_unsupported) }
+        reportError(
+            PaypercutErrorStage.threeDS,
+            ThreeDSSessionStartFailure.ERROR_CODE,
+            failure,
+            detail = failure.unsupportedVersion?.let { "3-D Secure version $it is not supported in-app: ${failure.detail}" }
+                ?: failure.detail,
+            preset = versionMessage,
+        ) { message ->
+            showForm(errorMessage = message)
+        }
     }
 
-    private fun showFailure(e: Throwable) {
-        val message = messageFor(e)
-        showForm(errorMessage = message)
-        emit(PaypercutEvent.Error((e as? PaypercutApiException)?.code, message))
+    private fun showFailure(e: Throwable, stage: PaypercutErrorStage) {
+        reportError(stage, (e as? PaypercutApiException)?.code, e) { message -> showForm(errorMessage = message) }
+    }
+
+    /**
+     * Shows [code]'s preset (or the generic message with a reference line), then reports the error to
+     * the integrator: [onError] with the technical [detail], the development log, and the
+     * [PaypercutEvent.Error] event.
+     */
+    private fun reportError(
+        stage: PaypercutErrorStage,
+        code: String?,
+        error: Throwable? = null,
+        detail: String? = error?.let(::errorDetail),
+        // Overrides the code's preset when the failure has a more specific buyer message.
+        preset: String? = null,
+        show: (String) -> Unit,
+    ) {
+        val requestId = (error as? PaypercutApiException)?.requestId
+        val message = buyerErrorMessage(
+            preset = preset ?: presetFor(code)?.let(strings),
+            generic = strings(R.string.ppc_generic_error),
+            code = code,
+            requestId = requestId,
+        )
+        show(message)
+        onError(PaypercutErrorDetails(code, message, detail?.take(ERROR_DETAIL_MAX_LENGTH), requestId, stage))
+        log("Error at $stage (${code ?: "network"}${requestId?.let { ", $it" } ?: ""}): ${detail ?: "-"}")
+        emit(PaypercutEvent.Error(code, message))
     }
 
     /**
@@ -224,9 +263,9 @@ internal class PaymentSheetViewModel(
      * tokenization, `null` for a manual card.
      */
     fun onTokenizationFailed(wallet: String?, error: Throwable) {
-        val message = strings(R.string.ppc_generic_error)
-        showForm(errorMessage = message)
-        emit(PaypercutEvent.Error("tokenization_failed", message))
+        reportError(PaypercutErrorStage.tokenization, "tokenization_failed", error) { message ->
+            showForm(errorMessage = message)
+        }
         viewModelScope.launch {
             runCatching {
                 val id = confirmationSessions.createConfirmationSession(
@@ -237,6 +276,16 @@ internal class PaymentSheetViewModel(
                 )
                 confirmationSessions.sendTokenizationFailed(id, wallet, error.message ?: "tokenization_failed")
             }
+        }
+    }
+
+    /**
+     * The wallet sheet (Google Pay) failed before returning a payment, other than the buyer cancelling.
+     * Shown as wallet unavailable; the technical reason goes to the integrator only.
+     */
+    fun onWalletFailed(error: Throwable) {
+        reportError(PaypercutErrorStage.wallet, "wallet_not_available", error) { message ->
+            showForm(errorMessage = message)
         }
     }
 
@@ -308,28 +357,6 @@ internal class PaymentSheetViewModel(
 
     private fun emit(event: PaypercutEvent) {
         _events.tryEmit(event)
-    }
-
-    private fun messageFor(e: Throwable): String = when (e) {
-        // The API's own customer-facing message → else a code-keyed preset → else generic.
-        is PaypercutApiException -> e.serverMessage?.takeIf { it.isNotBlank() }
-            ?: presetFor(e.code)?.let { strings(it) }
-            ?: strings(R.string.ppc_generic_error)
-        // Network / parse / tokenization failures carry developer-only messages (OkHttp, kotlinx
-        // serialization). Never surface those to the buyer — show a clean generic message.
-        else -> strings(R.string.ppc_generic_error)
-    }
-
-    // API error code → friendly preset string.
-    private fun presetFor(code: String?): Int? = when (code) {
-        "card_declined" -> R.string.ppc_error_card_declined
-        "authentication_failed", "threeds_authentication_failed" -> R.string.ppc_error_authentication_failed
-        "threeds_error", "threeds_canceled" -> R.string.ppc_error_threeds
-        "session_expired" -> R.string.ppc_error_session_expired
-        "payment_unavailable", "payment_method_unavailable",
-        "payment_method_temporarily_unavailable" -> R.string.ppc_error_payment_unavailable
-        "wallet_not_available", "wallet_authentication_canceled" -> R.string.ppc_error_wallet_unavailable
-        else -> null
     }
 }
 

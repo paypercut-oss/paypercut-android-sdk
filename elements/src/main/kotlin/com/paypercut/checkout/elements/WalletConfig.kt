@@ -75,7 +75,11 @@ object WalletConfigFetcher {
         }
         val body = response.body?.string().orEmpty()
         if (!response.isSuccessful) {
-            throw PaypercutApiException.fromErrorBody(response.code, body)
+            throw PaypercutApiException.fromErrorBody(
+                httpStatus = response.code,
+                body = body,
+                requestId = PaypercutApiException.REQUEST_ID_HEADERS.firstNotNullOfOrNull { response.header(it) },
+            )
         }
 
         val json = JSONObject(body)
