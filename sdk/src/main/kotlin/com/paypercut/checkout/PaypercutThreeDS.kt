@@ -87,7 +87,9 @@ suspend fun Paypercut.handleNextAction(
         )
     } catch (failure: ThreeDSSessionStartFailure) {
         confirmationSessions.reportThreeDSSessionStartFailure(lastThreeDSSessionId, failure)
-        val message = activity.getString(R.string.ppc_error_threeds)
+        val message = activity.getString(
+            if (failure.unsupportedVersion != null) R.string.ppc_error_threeds_version_unsupported else R.string.ppc_error_threeds,
+        )
         throw PaypercutApiException(
             code = ThreeDSSessionStartFailure.ERROR_CODE,
             serverMessage = message,

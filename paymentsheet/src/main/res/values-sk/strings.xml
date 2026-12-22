@@ -28,4 +28,5 @@
     <string name="ppc_billing_postal_code">PSČ</string>
     <string name="ppc_billing_field_required">Povinné</string>
     <string name="ppc_billing_incomplete">Doplňte fakturačnú adresu</string>
+    <string name="ppc_error_threeds_version_unsupported">Túto kartu nie je možné v aplikácii overiť. Použite inú kartu.</string>
 </resources>

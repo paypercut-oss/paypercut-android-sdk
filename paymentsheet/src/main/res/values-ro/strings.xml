@@ -13,6 +13,7 @@
     <string name="ppc_footer_privacy_policy">Politica de confidențialitate</string>
     <string name="ppc_error_authentication_failed">Cardul nu a putut fi verificat de banca emitentă. Te rugăm să încerci din nou sau să folosești un alt card.</string>
     <string name="ppc_error_threeds">Serviciul de verificare prin bancă este momentan indisponibil. Te rugăm să încerci din nou sau să folosești o altă metodă de plată.</string>
+    <string name="ppc_error_threeds_version_unsupported">Acest card nu poate fi verificat în aplicație. Te rugăm să folosești alt card.</string>
     <string name="ppc_error_payment_unavailable">Detaliile plății sunt momentan indisponibile. Te rugăm să încerci din nou peste câteva momente.</string>
     <string name="ppc_error_not_completed">Plata nu a fost finalizată. Vă rugăm să încercați din nou.</string>
     <string name="ppc_error_blik_declined">Autorizarea plății prin BLIK a fost respinsă. Încearcă din nou.</string>

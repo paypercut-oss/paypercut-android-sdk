@@ -28,4 +28,5 @@
     <string name="ppc_billing_postal_code">Postcode</string>
     <string name="ppc_billing_field_required">Verplicht</string>
     <string name="ppc_billing_incomplete">Vul je factuuradres aan</string>
+    <string name="ppc_error_threeds_version_unsupported">Deze kaart kan niet in de app worden geverifieerd. Gebruik een andere kaart.</string>
 </resources>

@@ -12,6 +12,9 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). A release is
 
 ## [Unreleased]
 
+### Fixed
+- A card whose 3-D Secure version is older than 2.2.0 now shows "This card can't be verified in the app. Please use another card." instead of a temporary-unavailability message. With `proceedOnThreeDSUnavailable`, the sheet continues without 3-D Secure.
+
 ## [2.0.4] - 2026-12-21
 
 ### Fixed

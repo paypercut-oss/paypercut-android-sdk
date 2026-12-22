@@ -82,4 +82,48 @@ class ThreeDSUnavailableTest {
         assertEquals(false, state.isProcessing)
         assertEquals(PaypercutEvent.Error("threeds_unavailable", expected), events.last())
     }
+
+    private fun viewModel(baseUrl: String, proceed: Boolean) = PaymentSheetViewModel(
+        transport = unusedTransport,
+        paymentMethods = PaymentMethodApi(baseUrl),
+        publishableKey = config.publishableKey,
+        loadWalletConfig = { wallet },
+        strings = { "string:$it" },
+        config = config.copy(proceedOnThreeDSUnavailable = proceed),
+        confirmationSessions = ConfirmationSessionApi(baseUrl, publishableKey = config.publishableKey),
+    )
+
+    @Test fun `a card whose 3-D Secure version is too old stops with its own message`() = runTest(dispatcher) {
+        val vm = viewModel(server.url("/").toString(), proceed = false)
+        val events = mutableListOf<PaypercutEvent>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.events.toList(events) }
+        advanceUntilIdle()
+        server.enqueue(MockResponse().setBody("{}"))
+        val failure = ThreeDSSessionStartFailure("Unsupported message version: 2.1.0", unsupportedVersion = "2.1.0")
+
+        assertEquals(false, vm.proceedsWithoutThreeDS("tds_1", failure))
+        vm.stopThreeDSUnavailable("tds_1", failure)
+
+        val expected = "string:${R.string.ppc_error_threeds_version_unsupported}"
+        assertEquals(expected, (vm.uiState.value as PaymentSheetState.Ready).errorMessage)
+        assertEquals(PaypercutEvent.Error("threeds_unavailable", expected), events.last())
+    }
+
+    @Test fun `with proceedOnThreeDSUnavailable a too-old version is reported and the payment continues`() = runTest(dispatcher) {
+        val vm = viewModel(server.url("/").toString(), proceed = true)
+        advanceUntilIdle()
+        server.enqueue(MockResponse().setBody("{}"))
+        val failure = ThreeDSSessionStartFailure("Unsupported message version: 2.1.0", unsupportedVersion = "2.1.0")
+
+        assertEquals(true, vm.proceedsWithoutThreeDS("tds_1", failure))
+        assertEquals("/v1/three_d_secure_sessions/tds_1/events", server.takeRequest(5, TimeUnit.SECONDS)!!.path)
+    }
+
+    @Test fun `proceedOnThreeDSUnavailable does not skip other start failures`() = runTest(dispatcher) {
+        val vm = viewModel(server.url("/").toString(), proceed = true)
+        advanceUntilIdle()
+
+        assertEquals(false, vm.proceedsWithoutThreeDS("tds_1", ThreeDSSessionStartFailure("engine not initialized")))
+        assertEquals(0, server.requestCount)
+    }
 }
