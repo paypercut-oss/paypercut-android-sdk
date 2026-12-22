@@ -13,7 +13,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). A release is
 ## [Unreleased]
 
 ### Added
-- `Paypercut.lastError` with the code, buyer message, technical detail, request id and stage of the most recent error the sheet showed.
+- `Paypercut.lastError` with the code, buyer message, technical detail, request id and stage (`session_load`, `tokenization`, `wallet`, `three_ds`, `payment_method_create`) of the most recent error the sheet showed.
 
 ### Changed
 - Errors without a translated message show the generic message with a reference line (error code and request id) instead of API or provider text. Google Pay failures show the wallet-unavailable message.

@@ -1,7 +1,15 @@
 package com.paypercut.checkout.core.models
 
-/** The step of the sheet where an error happened. */
-enum class PaypercutErrorStage { sessionLoad, tokenization, wallet, threeDS, paymentMethodCreate }
+/** The step of the sheet where an error happened. [value] is its snake_case name, like error codes. */
+enum class PaypercutErrorStage(val value: String) {
+    sessionLoad("session_load"),
+    tokenization("tokenization"),
+    wallet("wallet"),
+    threeDS("three_ds"),
+    paymentMethodCreate("payment_method_create");
+
+    override fun toString(): String = value
+}
 
 /**
  * Details of the most recent error the sheet showed, for logging and support. Never shown to the buyer.
