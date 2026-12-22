@@ -29,6 +29,7 @@ fun Paypercut.PaymentSheet(
         // Retain the confirmation session id on the instance so a later 3-D Secure retrigger can
         // create its 3DS session from it.
         onConfirmationSession = { lastConfirmationSessionId = it },
+        onError = { lastError = it },
         onResult = onResult,
     )
 }

@@ -74,6 +74,7 @@ internal fun PaymentSheetContent(
     onRemoveSavedCard: (pmId: String) -> Unit,
     onProcessingStart: () -> Unit,
     onTokenizeError: (wallet: String?, error: Throwable) -> Unit,
+    onWalletError: (error: Throwable) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
 
@@ -228,6 +229,7 @@ internal fun PaymentSheetContent(
                 onPay(token, null, walletEmail ?: knownEmail ?: email.trim().ifBlank { null }, walletBilling ?: billingPrefill)
             },
             onTokenizeError = { onTokenizeError("google_pay", it) },
+            onWalletError = onWalletError,
         )
 
         // Inline error — shown above the form so the customer sees the real reason and can retry

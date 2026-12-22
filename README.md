@@ -379,10 +379,29 @@ The `Error` event (and `PaymentMethodResult.Failed`) carries a `code` and a buye
 | `tokenization_failed` | On-device tokenization | The card or wallet token couldn't be secured into the vault. |
 | `threeds_authentication_failed` | 3-D Secure (in-sheet) | The issuer declined authentication, or the buyer failed / cancelled the challenge. |
 | `threeds_unavailable` | 3-D Secure (in-sheet), or `handleNextAction` | 3-D Secure couldn't be started on this device for this card. The payment stops; the buyer can try another payment method. |
-| `card_declined`, `session_expired`, `payment_method_unavailable`, `wallet_not_available`, … | Starting the payment, or payment-method create | The Paypercut API rejected the call (for example an unknown `customer`); the code is the API's own error code. |
-| `null` | Network / parsing | A transport or decode failure — the `message` is generic on purpose. |
+| `wallet_not_available` | Google Pay | Google Pay failed before returning a payment (other than the buyer cancelling). |
+| `card_declined`, `session_expired`, `payment_method_unavailable`, … | Starting the payment, or payment-method create | The Paypercut API rejected the call (for example an unknown `customer`); the code is the API's own error code. |
+| `null` | Network / parsing | A transport or decode failure. |
 
-The `message` is deliberately generic for tokenization and network failures — the SDK never surfaces vault / HTTP internals to the buyer. On a **tokenization** failure the SDK also records the developer-facing detail as server-side telemetry (correlated to the attempt), so if an integrator only has `tokenization_failed` + the approximate time and account, we can still find the underlying cause on our side.
+The buyer sees a translated message for codes that have one (for example `card_declined`). Any other error shows the generic message followed by a reference line with the code and, when there is one, the request id — for example `Something went wrong. Please try again.` / `Ref: invalid_request · req_…` (`Ref: network` for a network failure). The SDK never shows API or provider text to the buyer.
+
+### Error details
+
+`Paypercut.lastError` holds the details of the most recent error the sheet showed, for your logs and support requests:
+
+```kotlin
+paypercut.PaymentSheet(
+    onEvent = { event ->
+        if (event is PaypercutEvent.Error) {
+            val details = paypercut.lastError
+            // details?.code, details?.message (what the buyer saw), details?.detail (technical reason),
+            // details?.requestId, details?.stage?.value (session_load, confirmation_session, tokenization, wallet, three_ds, payment_method_create)
+        }
+    },
+) { result -> /* … */ }
+```
+
+`detail` is never shown to the buyer and never contains card data. With `enableLogging = true` the SDK also logs it. Quote `code` and `requestId` when you contact us about an error.
 
 ---
 
