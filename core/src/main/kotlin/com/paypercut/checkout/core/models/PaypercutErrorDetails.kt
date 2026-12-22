@@ -3,6 +3,7 @@ package com.paypercut.checkout.core.models
 /** The step of the sheet where an error happened. [value] is its snake_case name, like error codes. */
 enum class PaypercutErrorStage(val value: String) {
     sessionLoad("session_load"),
+    confirmationSession("confirmation_session"),
     tokenization("tokenization"),
     wallet("wallet"),
     threeDS("three_ds"),

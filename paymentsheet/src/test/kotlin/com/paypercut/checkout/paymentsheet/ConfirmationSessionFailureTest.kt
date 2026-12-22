@@ -90,7 +90,7 @@ class ConfirmationSessionFailureTest {
         assertEquals(false, state.isProcessing)
         assertEquals(PaypercutEvent.Error("resource_missing", shown), events.last())
         assertEquals(
-            PaypercutErrorDetails("resource_missing", shown, "No such customer: 'cus_live_1'", "req_404", PaypercutErrorStage.paymentMethodCreate),
+            PaypercutErrorDetails("resource_missing", shown, "No such customer: 'cus_live_1'", "req_404", PaypercutErrorStage.confirmationSession),
             reported.single(),
         )
         assertEquals("only the confirmation session was requested", 1, server.requestCount)

@@ -185,7 +185,7 @@ internal class PaymentSheetViewModel(
             confirmationSessions.sendTokenizationSucceeded(id, tokenizedCard)
             id
         }.getOrElse { e ->
-            showFailure(e, PaypercutErrorStage.paymentMethodCreate)
+            showFailure(e, PaypercutErrorStage.confirmationSession)
             null
         }
 

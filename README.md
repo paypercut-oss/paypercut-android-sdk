@@ -395,7 +395,7 @@ paypercut.PaymentSheet(
         if (event is PaypercutEvent.Error) {
             val details = paypercut.lastError
             // details?.code, details?.message (what the buyer saw), details?.detail (technical reason),
-            // details?.requestId, details?.stage?.value (session_load, tokenization, wallet, three_ds, payment_method_create)
+            // details?.requestId, details?.stage?.value (session_load, confirmation_session, tokenization, wallet, three_ds, payment_method_create)
         }
     },
 ) { result -> /* … */ }

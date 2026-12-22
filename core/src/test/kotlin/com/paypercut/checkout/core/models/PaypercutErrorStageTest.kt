@@ -7,7 +7,7 @@ class PaypercutErrorStageTest {
 
     @Test fun `stage values are snake_case like error codes`() {
         assertEquals(
-            listOf("session_load", "tokenization", "wallet", "three_ds", "payment_method_create"),
+            listOf("session_load", "confirmation_session", "tokenization", "wallet", "three_ds", "payment_method_create"),
             PaypercutErrorStage.entries.map { it.value },
         )
     }
