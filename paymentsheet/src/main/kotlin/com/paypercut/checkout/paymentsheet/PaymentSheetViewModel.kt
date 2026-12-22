@@ -84,9 +84,10 @@ internal class PaymentSheetViewModel(
                     emit(PaypercutEvent.Loaded)
                 }
                 .onFailure { e ->
+                    // The sheet cannot continue: report the error, then end with a Failed result.
                     val message = messageFor(e)
-                    _uiState.value = PaymentSheetState.Failed(message)
                     emit(PaypercutEvent.Error((e as? PaypercutApiException)?.code, message))
+                    _uiState.value = PaymentSheetState.Result(PaymentMethodResult.Failed(message))
                 }
         }
     }
@@ -323,8 +324,6 @@ internal sealed class PaymentSheetState {
         val isProcessing: Boolean = false,
         val errorMessage: String? = null,
     ) : PaymentSheetState()
-    /** The sheet couldn't load; nothing can be paid. */
-    data class Failed(val message: String) : PaymentSheetState()
     data class Result(val result: PaymentMethodResult) : PaymentSheetState()
 }
 

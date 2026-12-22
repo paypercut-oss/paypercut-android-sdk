@@ -12,6 +12,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). A release is
 
 ## [Unreleased]
 
+### Changed
+- `PaymentMethodResult.Failed` is now returned when the sheet cannot load, after the `Error` event. Errors during a payment attempt still keep the sheet open and arrive only as `Error` events.
+
+### Removed
+- `PaypercutEvent.Expired`. It was never emitted; remove it from your `when (event)` branches. A session that expires arrives as an `Error` event with code `session_expired`.
+
 ## [2.0.4] - 2026-12-21
 
 ### Fixed
