@@ -3,6 +3,8 @@ package com.paypercut.checkout.paymentsheet
 import com.paypercut.checkout.core.api.PaypercutApiException
 import com.paypercut.checkout.core.models.CheckoutSession
 import com.paypercut.checkout.core.models.PaypercutConfig
+import com.paypercut.checkout.core.models.PaypercutErrorDetails
+import com.paypercut.checkout.core.models.PaypercutErrorStage
 import com.paypercut.checkout.core.models.PaypercutEvent
 import com.paypercut.checkout.core.transport.ConfirmRequest
 import com.paypercut.checkout.core.transport.ConfirmTransport
@@ -47,6 +49,9 @@ class PaymentSheetViewModelLoadTest {
         Dispatchers.resetMain()
     }
 
+    private val reported = mutableListOf<PaypercutErrorDetails>()
+    private val generic = "string:${R.string.ppc_generic_error}"
+
     private fun viewModel(load: suspend (CheckoutSession) -> WalletConfig) = PaymentSheetViewModel(
         transport = unusedTransport,
         paymentMethods = PaymentMethodApi("http://localhost/"),
@@ -55,6 +60,7 @@ class PaymentSheetViewModelLoadTest {
         strings = { "string:$it" },
         config = config,
         confirmationSessions = ConfirmationSessionApi("http://localhost/", publishableKey = config.publishableKey),
+        onError = { reported += it },
     )
 
     /** Creates the view model, lets the load finish, and returns its final state plus emitted events. */
@@ -76,23 +82,42 @@ class PaymentSheetViewModelLoadTest {
                 httpStatus = 200,
             )
         }
-        assertEquals(PaymentSheetState.Failed("The payment session belongs to a different account."), state)
-        assertEquals(listOf(PaypercutEvent.Error("account_mismatch", "The payment session belongs to a different account.")), events)
+        val shown = "$generic\nRef: account_mismatch"
+        assertEquals(PaymentSheetState.Failed(shown), state)
+        assertEquals(listOf(PaypercutEvent.Error("account_mismatch", shown)), events)
+        assertEquals(
+            PaypercutErrorDetails(
+                code = "account_mismatch",
+                message = shown,
+                detail = "The payment session belongs to a different account.",
+                requestId = null,
+                stage = PaypercutErrorStage.sessionLoad,
+            ),
+            reported.single(),
+        )
     }
 
     @Test fun `an API error fails the load with the API code`() = runTest(dispatcher) {
         val (state, events) = load {
-            throw PaypercutApiException(code = "account_invalid", serverMessage = "No access.", message = "No access.", httpStatus = 403)
+            throw PaypercutApiException(
+                code = "account_invalid", serverMessage = "No access.", message = "No access.", httpStatus = 403,
+                requestId = "req_1",
+            )
         }
-        assertEquals(PaymentSheetState.Failed("No access."), state)
-        assertEquals(listOf(PaypercutEvent.Error("account_invalid", "No access.")), events)
+        val shown = "$generic\nRef: account_invalid · req_1"
+        assertEquals("the API's own text is never shown", PaymentSheetState.Failed(shown), state)
+        assertEquals(listOf(PaypercutEvent.Error("account_invalid", shown)), events)
+        assertEquals("No access.", reported.single().detail)
+        assertEquals("req_1", reported.single().requestId)
     }
 
     @Test fun `a network failure fails the load with a generic message and no code`() = runTest(dispatcher) {
         val (state, events) = load { throw java.io.IOException("unreachable") }
-        val generic = "string:${R.string.ppc_generic_error}"
-        assertEquals(PaymentSheetState.Failed(generic), state)
-        assertEquals(listOf(PaypercutEvent.Error(null, generic)), events)
+        val shown = "$generic\nRef: network"
+        assertEquals(PaymentSheetState.Failed(shown), state)
+        assertEquals(listOf(PaypercutEvent.Error(null, shown)), events)
+        assertEquals(PaypercutErrorStage.sessionLoad, reported.single().stage)
+        assertEquals("unreachable", reported.single().detail)
     }
 
     @Test fun `a successful load renders the form with the loaded wallet config`() = runTest(dispatcher) {

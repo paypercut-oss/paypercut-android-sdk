@@ -29,6 +29,7 @@ import com.paypercut.checkout.core.PaypercutEnvironment
 import com.paypercut.checkout.core.threeds.ThreeDSProvider
 import com.paypercut.checkout.core.models.PaymentMethodConfig
 import com.paypercut.checkout.core.models.PaymentMethodResult
+import com.paypercut.checkout.core.models.PaypercutErrorDetails
 import com.paypercut.checkout.core.models.PaypercutEvent
 import com.paypercut.checkout.core.models.PaypercutConfig
 import com.paypercut.checkout.core.transport.ConfirmTransport
@@ -45,6 +46,7 @@ fun PaymentSheet(
     paymentMethods: PaymentMethodConfig = PaymentMethodConfig(),
     onEvent: (PaypercutEvent) -> Unit = {},
     onConfirmationSession: (String) -> Unit = {},
+    onError: (PaypercutErrorDetails) -> Unit = {},
     onResult: (PaymentMethodResult) -> Unit,
 ) {
     val context = LocalContext.current
@@ -83,6 +85,7 @@ fun PaymentSheet(
             ),
             onConfirmationSession = onConfirmationSession,
             threeDSProvider = makeThreeDSProvider(config, context.applicationContext),
+            onError = onError,
         )
     )
 
@@ -145,6 +148,7 @@ fun PaymentSheet(
                         onRemoveSavedCard = { pmId -> vm.removeSavedCard(pmId) },
                         onProcessingStart = { vm.signalProcessing() },
                         onTokenizeError = { wallet, e -> vm.onTokenizationFailed(wallet, e) },
+                        onWalletError = { e -> vm.onWalletFailed(e) },
                     )
                 }
 

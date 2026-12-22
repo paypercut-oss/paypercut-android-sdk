@@ -2,6 +2,8 @@ package com.paypercut.checkout.paymentsheet
 
 import com.paypercut.checkout.core.models.CheckoutSession
 import com.paypercut.checkout.core.models.PaypercutConfig
+import com.paypercut.checkout.core.models.PaypercutErrorDetails
+import com.paypercut.checkout.core.models.PaypercutErrorStage
 import com.paypercut.checkout.core.models.PaypercutEvent
 import com.paypercut.checkout.core.models.TokenizedCard
 import com.paypercut.checkout.core.transport.ConfirmRequest
@@ -31,6 +33,7 @@ import org.junit.Test
 class ConfirmationSessionFailureTest {
 
     private val dispatcher = StandardTestDispatcher()
+    private val reported = mutableListOf<PaypercutErrorDetails>()
     private lateinit var server: MockWebServer
     private val config = PaypercutConfig(publishableKey = "pk_test_1", amount = 1000, currency = "EUR", customer = "cus_live_1")
     private val card = TokenizedCard(tokenId = "tok_1", brand = "visa", last4 = "4242", expMonth = 12, expYear = 2030)
@@ -58,7 +61,7 @@ class ConfirmationSessionFailureTest {
         server.shutdown()
     }
 
-    @Test fun `a failed confirmation session stops the payment with the API's own error`() = runTest(dispatcher) {
+    @Test fun `a failed confirmation session stops the payment with a reference, not the API's text`() = runTest(dispatcher) {
         val baseUrl = server.url("/").toString()
         val vm = PaymentSheetViewModel(
             transport = unusedTransport,
@@ -68,12 +71,13 @@ class ConfirmationSessionFailureTest {
             strings = { "string:$it" },
             config = config,
             confirmationSessions = ConfirmationSessionApi(baseUrl, publishableKey = config.publishableKey),
+            onError = { reported += it },
         )
         val events = mutableListOf<PaypercutEvent>()
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.events.toList(events) }
         advanceUntilIdle()
         server.enqueue(
-            MockResponse().setResponseCode(404)
+            MockResponse().setResponseCode(404).setHeader("x-request-id", "req_404")
                 .setBody("""{"code":"resource_missing","message":"No such customer: 'cus_live_1'"}"""),
         )
 
@@ -81,9 +85,14 @@ class ConfirmationSessionFailureTest {
 
         assertNull(id)
         val state = vm.uiState.value as PaymentSheetState.Ready
-        assertEquals("No such customer: 'cus_live_1'", state.errorMessage)
+        val shown = "string:${R.string.ppc_generic_error}\nRef: resource_missing · req_404"
+        assertEquals(shown, state.errorMessage)
         assertEquals(false, state.isProcessing)
-        assertEquals(PaypercutEvent.Error("resource_missing", "No such customer: 'cus_live_1'"), events.last())
+        assertEquals(PaypercutEvent.Error("resource_missing", shown), events.last())
+        assertEquals(
+            PaypercutErrorDetails("resource_missing", shown, "No such customer: 'cus_live_1'", "req_404", PaypercutErrorStage.paymentMethodCreate),
+            reported.single(),
+        )
         assertEquals("only the confirmation session was requested", 1, server.requestCount)
     }
 }
