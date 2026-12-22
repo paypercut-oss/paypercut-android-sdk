@@ -108,7 +108,9 @@ internal class BasisTheoryThreeDSProvider(
             } else {
                 service.createSession(tokenId = tokenId, tokenIntentId = null)
             }
-        }.getOrElse { throw ThreeDSSessionStartFailure(it.toString()) }
+        }.getOrElse {
+            throw ThreeDSSessionStartFailure(it.toString(), ThreeDSSessionStartFailure.unsupportedVersionOf(it))
+        }
             ?: throw ThreeDSSessionStartFailure("the 3-D Secure session could not be created")
 
         // startChallenge returns immediately; its callbacks deliver the status — bridge them to await.

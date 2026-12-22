@@ -28,4 +28,5 @@
     <string name="ppc_billing_postal_code">Codice postale</string>
     <string name="ppc_billing_field_required">Obbligatorio</string>
     <string name="ppc_billing_incomplete">Completa l\'indirizzo di fatturazione</string>
+    <string name="ppc_error_threeds_version_unsupported">Questa carta non può essere verificata nell\'app. Utilizza un\'altra carta.</string>
 </resources>

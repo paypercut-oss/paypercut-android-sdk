@@ -28,4 +28,5 @@
     <string name="ppc_billing_postal_code">Postnummer</string>
     <string name="ppc_billing_field_required">Obligatoriskt</string>
     <string name="ppc_billing_incomplete">Fyll i faktureringsadressen</string>
+    <string name="ppc_error_threeds_version_unsupported">Det här kortet kan inte verifieras i appen. Använd ett annat kort.</string>
 </resources>
