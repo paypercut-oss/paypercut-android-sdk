@@ -28,4 +28,5 @@
     <string name="ppc_billing_postal_code">Postinumero</string>
     <string name="ppc_billing_field_required">Pakollinen</string>
     <string name="ppc_billing_incomplete">Täydennä laskutusosoite</string>
+    <string name="ppc_error_threeds_version_unsupported">Tätä korttia ei voi vahvistaa sovelluksessa. Käytä toista korttia.</string>
 </resources>

@@ -13,6 +13,7 @@
     <string name="ppc_footer_privacy_policy">Política de Privacidad</string>
     <string name="ppc_error_authentication_failed">Su banco no ha podido verificar esta tarjeta. Inténtelo de nuevo o utilice otra tarjeta.</string>
     <string name="ppc_error_threeds">La verificación bancaria no está disponible temporalmente. Inténtelo de nuevo o utilice otro método de pago.</string>
+    <string name="ppc_error_threeds_version_unsupported">Esta tarjeta no se puede verificar en la aplicación. Utilice otra tarjeta.</string>
     <string name="ppc_error_payment_unavailable">Los detalles del pago no están disponibles temporalmente. Inténtelo de nuevo en unos momentos.</string>
     <string name="ppc_error_not_completed">Su pago no se ha completado. Inténtelo de nuevo.</string>
     <string name="ppc_error_blik_declined">Se ha denegado la autorización de BLIK. Inténtelo de nuevo.</string>

@@ -28,4 +28,5 @@
     <string name="ppc_billing_postal_code">Postleitzahl</string>
     <string name="ppc_billing_field_required">Erforderlich</string>
     <string name="ppc_billing_incomplete">Vervollständigen Sie Ihre Rechnungsadresse</string>
+    <string name="ppc_error_threeds_version_unsupported">Diese Karte kann in der App nicht verifiziert werden. Bitte verwenden Sie eine andere Karte.</string>
 </resources>

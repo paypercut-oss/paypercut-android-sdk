@@ -26,9 +26,13 @@ sealed interface ThreeDSOutcome {
 /**
  * The native 3-D Secure session could not be started, for example because the device's 3-D Secure
  * engine doesn't support the protocol version the card negotiated. [detail] is the engine's error
- * text, reported to Paypercut and never shown to the buyer.
+ * text, reported to Paypercut and never shown to the buyer. [unsupportedVersion] is set when the
+ * card's 3-D Secure version is older than the in-app minimum (2.2.0).
  */
-class ThreeDSSessionStartFailure(detail: String) : Exception(detail.take(MAX_DETAIL_LENGTH)) {
+class ThreeDSSessionStartFailure @JvmOverloads constructor(
+    detail: String,
+    val unsupportedVersion: String? = null,
+) : Exception(detail.take(MAX_DETAIL_LENGTH)) {
     val detail: String = detail.take(MAX_DETAIL_LENGTH)
 
     companion object {
@@ -38,6 +42,34 @@ class ThreeDSSessionStartFailure(detail: String) : Exception(detail.take(MAX_DET
 
         /** The error code the SDK surfaces when 3-D Secure can't be started. */
         const val ERROR_CODE = "threeds_unavailable"
+
+        /** The oldest 3-D Secure protocol version the in-app engine runs. */
+        const val MIN_IN_APP_VERSION = "2.2.0"
+
+        private val VERSION = Regex("""\b(\d+)\.(\d+)\.(\d+)\b""")
+
+        /**
+         * The 3-D Secure version [error] reports when the engine rejected it as older than
+         * [MIN_IN_APP_VERSION], or null when [error] is about something else.
+         */
+        fun unsupportedVersionOf(error: Throwable): String? =
+            generateSequence(error) { it.cause }
+                .mapNotNull { it.message ?: it.toString() }
+                .filter { it.contains("version", ignoreCase = true) }
+                .firstNotNullOfOrNull { text ->
+                    VERSION.find(text)?.value?.takeIf { isBelowMinimum(it) }
+                }
+
+        /** Whether [version] (`major.minor.patch`) is older than [MIN_IN_APP_VERSION]. */
+        fun isBelowMinimum(version: String): Boolean {
+            val parts = version.split(".").map { it.toIntOrNull() ?: return false }
+            val minimum = MIN_IN_APP_VERSION.split(".").map { it.toInt() }
+            for (i in 0 until 3) {
+                val part = parts.getOrElse(i) { 0 }
+                if (part != minimum[i]) return part < minimum[i]
+            }
+            return false
+        }
     }
 }
 

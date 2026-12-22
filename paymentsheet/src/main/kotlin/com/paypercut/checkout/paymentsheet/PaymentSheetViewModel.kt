@@ -135,10 +135,14 @@ internal class PaymentSheetViewModel(
                     )
                 }.getOrElse { e ->
                     if (e is ThreeDSSessionStartFailure) {
-                        stopThreeDSUnavailable(threeDSSessionId, e)
-                        return@launch
+                        if (!proceedsWithoutThreeDS(threeDSSessionId, e)) {
+                            stopThreeDSUnavailable(threeDSSessionId, e)
+                            return@launch
+                        }
+                        ThreeDSAuthentication(ThreeDSOutcome.Authenticated(null))
+                    } else {
+                        ThreeDSAuthentication(ThreeDSOutcome.Failed(e.message ?: "threeds_error"))
                     }
-                    ThreeDSAuthentication(ThreeDSOutcome.Failed(e.message ?: "threeds_error"))
                 }
                 when (val outcome = auth.outcome) {
                     is ThreeDSOutcome.Failed -> {
@@ -190,12 +194,32 @@ internal class PaymentSheetViewModel(
         }
 
     /**
+     * The card's 3-D Secure version is too old for the in-app engine and the integrator set
+     * `proceedOnThreeDSUnavailable`: records the failure on the 3-D Secure session and returns true so
+     * the payment continues without 3-D Secure. Returns false otherwise.
+     */
+    internal suspend fun proceedsWithoutThreeDS(threeDSSessionId: String?, failure: ThreeDSSessionStartFailure): Boolean {
+        if (failure.unsupportedVersion == null || !config.proceedOnThreeDSUnavailable) return false
+        confirmationSessions.reportThreeDSSessionStartFailure(threeDSSessionId, failure)
+        return true
+    }
+
+    /**
      * 3-D Secure could not be started for this card on this device. Records the failure on the 3-D
-     * Secure session, then stops with `threeds_unavailable`; the payment method is not created.
+     * Secure session, then stops with `threeds_unavailable`; the payment method is not created. A card
+     * whose 3-D Secure version is too old for the app gets its own message.
      */
     internal suspend fun stopThreeDSUnavailable(threeDSSessionId: String?, failure: ThreeDSSessionStartFailure) {
         confirmationSessions.reportThreeDSSessionStartFailure(threeDSSessionId, failure)
-        reportError(PaypercutErrorStage.threeDS, ThreeDSSessionStartFailure.ERROR_CODE, failure) { message ->
+        val versionMessage = failure.unsupportedVersion?.let { strings(R.string.ppc_error_threeds_version_unsupported) }
+        reportError(
+            PaypercutErrorStage.threeDS,
+            ThreeDSSessionStartFailure.ERROR_CODE,
+            failure,
+            detail = failure.unsupportedVersion?.let { "3-D Secure version $it is not supported in-app: ${failure.detail}" }
+                ?: failure.detail,
+            preset = versionMessage,
+        ) { message ->
             showForm(errorMessage = message)
         }
     }
@@ -214,11 +238,13 @@ internal class PaymentSheetViewModel(
         code: String?,
         error: Throwable? = null,
         detail: String? = error?.let(::errorDetail),
+        // Overrides the code's preset when the failure has a more specific buyer message.
+        preset: String? = null,
         show: (String) -> Unit,
     ) {
         val requestId = (error as? PaypercutApiException)?.requestId
         val message = buyerErrorMessage(
-            preset = presetFor(code)?.let(strings),
+            preset = preset ?: presetFor(code)?.let(strings),
             generic = strings(R.string.ppc_generic_error),
             code = code,
             requestId = requestId,

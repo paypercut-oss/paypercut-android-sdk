@@ -13,6 +13,7 @@
     <string name="ppc_footer_privacy_policy">Политика за Поверителност</string>
     <string name="ppc_error_authentication_failed">Вашата банка не можа да потвърди тази карта. Моля, опитайте отново или използвайте друга карта.</string>
     <string name="ppc_error_threeds">Проверката на банката е временно недостъпна. Моля, опитайте отново или използвайте друг метод за плащане.</string>
+    <string name="ppc_error_threeds_version_unsupported">Тази карта не може да бъде потвърдена в приложението. Моля, използвайте друга карта.</string>
     <string name="ppc_error_payment_unavailable">Данните за плащането временно не са налични. Моля, опитайте отново след малко.</string>
     <string name="ppc_error_not_completed">Вашето плащане не е завършено. Моля, опитайте отново.</string>
     <string name="ppc_error_blik_declined">Оторизацията с BLIK беше отхвърлена. Моля, опитайте отново.</string>

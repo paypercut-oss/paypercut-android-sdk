@@ -28,4 +28,5 @@
     <string name="ppc_billing_postal_code">Postnummer</string>
     <string name="ppc_billing_field_required">Påkrevd</string>
     <string name="ppc_billing_incomplete">Fyll ut faktureringsadressen</string>
+    <string name="ppc_error_threeds_version_unsupported">Dette kortet kan ikke bekreftes i appen. Bruk et annet kort.</string>
 </resources>
