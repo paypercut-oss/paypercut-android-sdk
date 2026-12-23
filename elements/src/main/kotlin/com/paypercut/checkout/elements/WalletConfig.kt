@@ -26,6 +26,8 @@ data class WalletConfig(
     val orderedPaymentMethodTypesAndWallets: List<String>,
     /** The account the session belongs to. */
     val accountId: String? = null,
+    /** The merchant's name, shown in the Google Pay sheet. */
+    val merchantName: String? = null,
 )
 
 object WalletConfigFetcher {
@@ -115,6 +117,7 @@ object WalletConfigFetcher {
             googlePayStatus = googlePay?.optString("status")?.takeIf { it.isNotBlank() },
             orderedPaymentMethodTypesAndWallets = ordered,
             accountId = accountId,
+            merchantName = json.optJSONObject("merchant")?.optString("name")?.takeIf { it.isNotBlank() },
         )
     }
 

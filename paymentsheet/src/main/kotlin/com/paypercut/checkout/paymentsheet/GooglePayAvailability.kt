@@ -30,3 +30,7 @@ internal fun resolveGooglePayParams(walletConfig: WalletConfig?, session: Checko
 }
 
 private fun String?.nonBlank(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
+
+/** The merchant name for the Google Pay sheet: the session's merchant name, else the account's display name. */
+internal fun googlePayMerchantName(walletConfig: WalletConfig?, session: CheckoutSession): String? =
+    walletConfig?.merchantName ?: session.accountSettings?.displayName?.takeIf { it.isNotBlank() }
