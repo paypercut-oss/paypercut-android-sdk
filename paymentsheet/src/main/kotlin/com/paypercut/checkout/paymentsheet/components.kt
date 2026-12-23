@@ -883,7 +883,7 @@ internal fun GooglePayButton(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    val merchantName = session.accountSettings?.displayName ?: "Paypercut"
+    val merchantName = googlePayMerchantName(walletConfig, session)
 
     var isAvailable by remember { mutableStateOf(false) }
     var isBusy by remember { mutableStateOf(false) }
@@ -1101,7 +1101,7 @@ private fun buildPaymentDataRequestJson(
     billingAddressRequired: Boolean,
     btTenantId: String,
     googleMerchantId: String,
-    merchantName: String,
+    merchantName: String?,
     amountStr: String,
     currencyIso: String,
     countryCode: String?,
@@ -1135,7 +1135,7 @@ private fun buildPaymentDataRequestJson(
     ))
     put("merchantInfo", org.json.JSONObject().apply {
         put("merchantId", googleMerchantId)
-        put("merchantName", merchantName)
+        if (merchantName != null) put("merchantName", merchantName)
     })
     put("transactionInfo", org.json.JSONObject().apply {
         put("totalPriceStatus", "FINAL")

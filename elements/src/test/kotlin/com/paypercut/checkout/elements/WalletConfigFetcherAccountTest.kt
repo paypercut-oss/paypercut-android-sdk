@@ -115,4 +115,10 @@ class WalletConfigFetcherAccountTest {
     @Test fun `fails when the session has no tokenization key`() {
         assertThrows(IllegalStateException::class.java) { fetch(null, session(publicKey = "")) }
     }
+
+    @Test fun `reads the merchant name for the wallet sheets`() {
+        val body = """{"account_id":"acc_merchant_A","merchant":{"name":"Grocera"},"payment_domain":{"wallet_provider":{"public_key":"key_acct","tenant_id":"tenant_acct"}}}"""
+        assertEquals("Grocera", fetch("acc_merchant_A", body).merchantName)
+        assertEquals(null, fetch("acc_merchant_A", session()).merchantName)
+    }
 }

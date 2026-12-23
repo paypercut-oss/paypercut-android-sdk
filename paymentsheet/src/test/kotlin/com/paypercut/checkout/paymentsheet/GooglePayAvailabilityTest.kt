@@ -91,4 +91,13 @@ class GooglePayAvailabilityTest {
             ),
         )
     }
+
+    @Test fun `google pay sheet shows the session's merchant name`() {
+        assertEquals("Grocera", googlePayMerchantName(walletConfig().copy(merchantName = "Grocera"), session()))
+    }
+
+    @Test fun `google pay sheet omits the merchant name when none is known`() {
+        assertNull(googlePayMerchantName(walletConfig(), session()))
+        assertNull(googlePayMerchantName(null, session()))
+    }
 }
